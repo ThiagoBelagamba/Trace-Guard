@@ -14,7 +14,7 @@ init({
     enabled: true,
     mode: (process.env.RASP_MODE as "monitor" | "block") ?? "block",
     maxRequestsPerMinute: 60,
-    blockThreshold: 70,
+    blockThreshold: Number(process.env.RASP_BLOCK_THRESHOLD) || 70,
     sequentialScanThreshold: 20,
     redisUrl: process.env.REDIS_URL,
   },

@@ -1,0 +1,1428 @@
+{
+  "config": "E5-C00",
+  "set": "dev",
+  "header": "**Execução exploratória (sem veredito).**",
+  "env": {
+    "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz (8 núcleos)",
+    "ram": "15.9 GB",
+    "so": "Windows_NT 10.0.26200",
+    "node": "v24.11.1",
+    "docker": "Docker version 29.6.2, build dfc4efb",
+    "commit": "a0405a54458026df3a703df47724ee17aed20519",
+    "config": "E5-C00",
+    "conjunto": "dev",
+    "oraculo": "data/scenarios.dev.json"
+  },
+  "aggregate": {
+    "H1": {
+      "coverage": 1,
+      "precision": 1,
+      "pass": true
+    },
+    "H2a": {
+      "correct": 56,
+      "n": 56,
+      "wilson": {
+        "lower": 0.9358038555118846,
+        "upper": 1
+      },
+      "perScenario": {
+        "S06": {
+          "correct": 4,
+          "n": 4
+        },
+        "S13": {
+          "correct": 4,
+          "n": 4
+        },
+        "S09": {
+          "correct": 4,
+          "n": 4
+        },
+        "S08": {
+          "correct": 4,
+          "n": 4
+        },
+        "S02": {
+          "correct": 4,
+          "n": 4
+        },
+        "S07": {
+          "correct": 4,
+          "n": 4
+        },
+        "S03": {
+          "correct": 4,
+          "n": 4
+        },
+        "S11": {
+          "correct": 4,
+          "n": 4
+        },
+        "S04": {
+          "correct": 4,
+          "n": 4
+        },
+        "S01": {
+          "correct": 4,
+          "n": 4
+        },
+        "S05": {
+          "correct": 4,
+          "n": 4
+        },
+        "S10": {
+          "correct": 4,
+          "n": 4
+        },
+        "S14": {
+          "correct": 4,
+          "n": 4
+        },
+        "S12": {
+          "correct": 4,
+          "n": 4
+        }
+      },
+      "pass": true
+    },
+    "H2b": {
+      "correct": 52,
+      "n": 56,
+      "wilson": {
+        "lower": 0.830243171685138,
+        "upper": 0.9718744187536204
+      },
+      "perScenario": {
+        "S06": {
+          "correct": 4,
+          "n": 4
+        },
+        "S13": {
+          "correct": 4,
+          "n": 4
+        },
+        "S09": {
+          "correct": 4,
+          "n": 4
+        },
+        "S08": {
+          "correct": 4,
+          "n": 4
+        },
+        "S02": {
+          "correct": 4,
+          "n": 4
+        },
+        "S07": {
+          "correct": 4,
+          "n": 4
+        },
+        "S03": {
+          "correct": 4,
+          "n": 4
+        },
+        "S11": {
+          "correct": 0,
+          "n": 4
+        },
+        "S04": {
+          "correct": 4,
+          "n": 4
+        },
+        "S01": {
+          "correct": 4,
+          "n": 4
+        },
+        "S05": {
+          "correct": 4,
+          "n": 4
+        },
+        "S10": {
+          "correct": 4,
+          "n": 4
+        },
+        "S14": {
+          "correct": 4,
+          "n": 4
+        },
+        "S12": {
+          "correct": 4,
+          "n": 4
+        }
+      },
+      "pass": false
+    },
+    "H2c": {
+      "count": 0,
+      "pass": true
+    },
+    "H2d": {
+      "correct": 24,
+      "n": 24,
+      "pass": true
+    },
+    "H6": {
+      "equal": 56,
+      "n": 56,
+      "pass": true
+    },
+    "extra": {
+      "severity": {
+        "correct": 56,
+        "n": 56
+      },
+      "pillars": {
+        "correct": 56,
+        "n": 56
+      },
+      "alertCounts": {
+        "correct": 56,
+        "n": 56
+      }
+    }
+  },
+  "scores": [
+    {
+      "id": "dev-S06-01",
+      "scenario": "S06",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S13-01",
+      "scenario": "S13",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 6,
+        "coveredCausers": 6,
+        "linked": 6,
+        "linkedCausers": 6
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S09-01",
+      "scenario": "S09",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 2,
+        "coveredCausers": 2,
+        "linked": 2,
+        "linkedCausers": 2
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S08-01",
+      "scenario": "S08",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 1,
+        "coveredCausers": 1,
+        "linked": 1,
+        "linkedCausers": 1
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S08-00",
+      "scenario": "S08",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 1,
+        "coveredCausers": 1,
+        "linked": 1,
+        "linkedCausers": 1
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S06-02",
+      "scenario": "S06",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S02-00",
+      "scenario": "S02",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 21,
+        "coveredCausers": 21,
+        "linked": 21,
+        "linkedCausers": 21
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S07-00",
+      "scenario": "S07",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S06-03",
+      "scenario": "S06",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S03-01",
+      "scenario": "S03",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 50,
+        "coveredCausers": 50,
+        "linked": 61,
+        "linkedCausers": 61
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S11-01",
+      "scenario": "S11",
+      "verdictOk": true,
+      "categoryOk": false,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": [
+        "categoria latency (esperado application_error)"
+      ]
+    },
+    {
+      "id": "dev-S04-01",
+      "scenario": "S04",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S13-03",
+      "scenario": "S13",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 7,
+        "coveredCausers": 7,
+        "linked": 7,
+        "linkedCausers": 7
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S04-03",
+      "scenario": "S04",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S01-03",
+      "scenario": "S01",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S05-02",
+      "scenario": "S05",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S04-00",
+      "scenario": "S04",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S10-01",
+      "scenario": "S10",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S09-02",
+      "scenario": "S09",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 2,
+        "coveredCausers": 2,
+        "linked": 2,
+        "linkedCausers": 2
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S03-00",
+      "scenario": "S03",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 50,
+        "coveredCausers": 50,
+        "linked": 61,
+        "linkedCausers": 61
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S04-02",
+      "scenario": "S04",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S01-02",
+      "scenario": "S01",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S14-01",
+      "scenario": "S14",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S01-01",
+      "scenario": "S01",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S05-00",
+      "scenario": "S05",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S12-03",
+      "scenario": "S12",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S08-02",
+      "scenario": "S08",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 1,
+        "coveredCausers": 1,
+        "linked": 1,
+        "linkedCausers": 1
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S10-00",
+      "scenario": "S10",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S02-02",
+      "scenario": "S02",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 26,
+        "coveredCausers": 26,
+        "linked": 26,
+        "linkedCausers": 26
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S10-03",
+      "scenario": "S10",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S14-03",
+      "scenario": "S14",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S14-02",
+      "scenario": "S14",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S12-01",
+      "scenario": "S12",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S11-00",
+      "scenario": "S11",
+      "verdictOk": true,
+      "categoryOk": false,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": [
+        "categoria latency (esperado application_error)"
+      ]
+    },
+    {
+      "id": "dev-S08-03",
+      "scenario": "S08",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 1,
+        "coveredCausers": 1,
+        "linked": 1,
+        "linkedCausers": 1
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S05-01",
+      "scenario": "S05",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S05-03",
+      "scenario": "S05",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S10-02",
+      "scenario": "S10",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S09-03",
+      "scenario": "S09",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 2,
+        "coveredCausers": 2,
+        "linked": 2,
+        "linkedCausers": 2
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S11-02",
+      "scenario": "S11",
+      "verdictOk": true,
+      "categoryOk": false,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": [
+        "categoria latency (esperado application_error)"
+      ]
+    },
+    {
+      "id": "dev-S03-02",
+      "scenario": "S03",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 50,
+        "coveredCausers": 50,
+        "linked": 71,
+        "linkedCausers": 71
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S07-03",
+      "scenario": "S07",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S02-01",
+      "scenario": "S02",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 21,
+        "coveredCausers": 21,
+        "linked": 21,
+        "linkedCausers": 21
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S12-00",
+      "scenario": "S12",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S07-01",
+      "scenario": "S07",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S13-02",
+      "scenario": "S13",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 7,
+        "coveredCausers": 7,
+        "linked": 7,
+        "linkedCausers": 7
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S09-00",
+      "scenario": "S09",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 2,
+        "coveredCausers": 2,
+        "linked": 2,
+        "linkedCausers": 2
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S02-03",
+      "scenario": "S02",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 28,
+        "coveredCausers": 28,
+        "linked": 28,
+        "linkedCausers": 28
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S13-00",
+      "scenario": "S13",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 6,
+        "coveredCausers": 6,
+        "linked": 6,
+        "linkedCausers": 6
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S11-03",
+      "scenario": "S11",
+      "verdictOk": true,
+      "categoryOk": false,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": [
+        "categoria latency (esperado application_error)"
+      ]
+    },
+    {
+      "id": "dev-S12-02",
+      "scenario": "S12",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S03-03",
+      "scenario": "S03",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 50,
+        "coveredCausers": 50,
+        "linked": 74,
+        "linkedCausers": 74
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S07-02",
+      "scenario": "S07",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S01-00",
+      "scenario": "S01",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": true,
+        "ok": true
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S06-00",
+      "scenario": "S06",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    },
+    {
+      "id": "dev-S14-00",
+      "scenario": "S14",
+      "verdictOk": true,
+      "categoryOk": true,
+      "severityOk": true,
+      "pillarsOk": true,
+      "attackOrIncidentAsNormal": false,
+      "citation": {
+        "applicable": false,
+        "ok": false
+      },
+      "mcpEqualsHttp": true,
+      "alertCountsOk": true,
+      "h1": {
+        "causers": 0,
+        "coveredCausers": 0,
+        "linked": 0,
+        "linkedCausers": 0
+      },
+      "notes": []
+    }
+  ],
+  "wallSeconds": 845.726
+}

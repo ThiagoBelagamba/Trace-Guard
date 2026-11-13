@@ -209,11 +209,11 @@ Cabeçalhos: "navegador completo" = UA de Chrome + `Accept` + `Accept-Language`;
 | S09 | Rajada em *cooldown* | S08 e, sem reiniciar, [70-120] s depois, outra rajada em outro *trace* | o da segunda rajada | 70 s |
 | S10 | Latência degradada | 1 *trace* com `/slow?ms=[500-900]` | o único | 500 ms |
 | S11 | Aviso sem latência | Ingestão direta de 1 evento `warn` com `durationMs` [10-100] | o único | — |
-| S12 | Fluxo normal | 1 *trace* com [1-3] chamadas `/ok` ou `/slow?ms=[100-499]` | o único | 499 ms |
+| S12 | Fluxo normal | 1 *trace* com [1-3] chamadas `/ok` ou `/slow?ms=[100-450]` | o único | 450 ms (o SDK mede no cliente: 499 ms pedidos chegam a ≥ 500 medidos, visto no `dev`) |
 | S13 | Vários atacantes | [6-8] IPs, cada um com 1 requisição de S01 em < 5 min | o último | 6 IPs |
 | S14 | *Trace* inexistente | `traceId` W3C aleatório válido | — | — |
 
-Instâncias: 4 por cenário no `dev` e 8 no `test`, o que dá 56 e 112. Ordem das instâncias sorteada e registrada.
+Instâncias: 4 por cenário no `dev` e 8 no `test`, o que dá 56 e 112. Ordem das instâncias sorteada e registrada. A `demo-api` roda sem `REDIS_URL` (limitador em memória) e é reiniciada a cada instância, com o ambiente de `demoApiEnvFor` (`core/scenario-types.ts`), para zerar as janelas do RASP.
 
 S09 testa um ponto de risco: `error_burst` vincula só `bursts[0]`, que pode ser a rajada antiga. Se o `dev` mostrar o vínculo errado, isso é um *bug* do produto. Ele é corrigido com teste antes do pré-registro, e a correção é citada na ficha.
 

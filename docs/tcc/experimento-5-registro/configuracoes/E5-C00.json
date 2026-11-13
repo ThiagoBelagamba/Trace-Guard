@@ -1,0 +1,18 @@
+{
+  "id": "E5-C00",
+  "titulo": "Execução exploratória do Copiloto Forense (conjunto dev)",
+  "status": "exploratoria",
+  "criterion": "copiloto-v1",
+  "productCommit": "a0405a5",
+  "llm": {
+    "apiUrl": "http://localhost:11434/v1",
+    "model": "qwen2.5:7b-instruct"
+  },
+  "seeds": {
+    "dev": "dev-2026-11-12"
+  },
+  "perScenario": {
+    "dev": 4,
+    "test": 8
+  }
+}

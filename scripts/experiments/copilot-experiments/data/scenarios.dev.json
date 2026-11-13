@@ -1,0 +1,1645 @@
+[
+  {
+    "id": "dev-S06-01",
+    "seed": "dev-2026-11-12:S06:1",
+    "scenario": "S06",
+    "requests": 11,
+    "evaluatedRequestIndex": 10,
+    "params": {
+      "background": 10
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S13-01",
+    "seed": "dev-2026-11-12:S13:1",
+    "scenario": "S13",
+    "requests": 6,
+    "evaluatedRequestIndex": 5,
+    "params": {
+      "ips": [
+        "10.144.97.124",
+        "10.140.108.95",
+        "10.94.167.38",
+        "10.129.253.107",
+        "10.138.49.184",
+        "10.100.203.77"
+      ],
+      "productId": 30
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 2,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "dev-S09-01",
+    "seed": "dev-2026-11-12:S09:1",
+    "scenario": "S09",
+    "requests": 27,
+    "evaluatedRequestIndex": 26,
+    "params": {
+      "background": 25,
+      "errors": 3,
+      "gapSeconds": 70,
+      "errors2": 3
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 1
+      },
+      "causalTraceIds": "bursts"
+    }
+  },
+  {
+    "id": "dev-S08-01",
+    "seed": "dev-2026-11-12:S08:1",
+    "scenario": "S08",
+    "requests": 24,
+    "evaluatedRequestIndex": 23,
+    "params": {
+      "background": 23,
+      "errors": 3
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "evaluated"
+    }
+  },
+  {
+    "id": "dev-S08-00",
+    "seed": "dev-2026-11-12:S08:0",
+    "scenario": "S08",
+    "requests": 24,
+    "evaluatedRequestIndex": 23,
+    "params": {
+      "background": 23,
+      "errors": 3
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "evaluated"
+    }
+  },
+  {
+    "id": "dev-S06-02",
+    "seed": "dev-2026-11-12:S06:2",
+    "scenario": "S06",
+    "requests": 14,
+    "evaluatedRequestIndex": 13,
+    "params": {
+      "background": 13
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S02-00",
+    "seed": "dev-2026-11-12:S02:0",
+    "scenario": "S02",
+    "requests": 21,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "ip": "10.162.77.4",
+      "productIds": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 80,
+      "weights": [
+        60,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "dev-S07-00",
+    "seed": "dev-2026-11-12:S07:0",
+    "scenario": "S07",
+    "requests": 24,
+    "evaluatedRequestIndex": 23,
+    "params": {
+      "background": 23,
+      "errors": 2
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S06-03",
+    "seed": "dev-2026-11-12:S06:3",
+    "scenario": "S06",
+    "requests": 11,
+    "evaluatedRequestIndex": 10,
+    "params": {
+      "background": 10
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S03-01",
+    "seed": "dev-2026-11-12:S03:1",
+    "scenario": "S03",
+    "requests": 61,
+    "evaluatedRequestIndex": 60,
+    "params": {
+      "ip": "10.239.78.137",
+      "productId": 4,
+      "count": 61
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 60,
+      "weights": [
+        40,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "dev-S11-01",
+    "seed": "dev-2026-11-12:S11:1",
+    "scenario": "S11",
+    "requests": 1,
+    "params": {
+      "durationMs": 24,
+      "message": "cache miss ratio above expected"
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S04-01",
+    "seed": "dev-2026-11-12:S04:1",
+    "scenario": "S04",
+    "requests": 1,
+    "params": {
+      "ip": "10.248.140.44",
+      "productId": 10
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "monitor",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S13-03",
+    "seed": "dev-2026-11-12:S13:3",
+    "scenario": "S13",
+    "requests": 7,
+    "evaluatedRequestIndex": 6,
+    "params": {
+      "ips": [
+        "10.30.245.151",
+        "10.121.253.252",
+        "10.48.180.96",
+        "10.224.158.228",
+        "10.250.46.210",
+        "10.18.232.160",
+        "10.120.160.40"
+      ],
+      "productId": 7
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 2,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "dev-S04-03",
+    "seed": "dev-2026-11-12:S04:3",
+    "scenario": "S04",
+    "requests": 1,
+    "params": {
+      "ip": "10.28.21.20",
+      "productId": 2
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "monitor",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S01-03",
+    "seed": "dev-2026-11-12:S01:3",
+    "scenario": "S01",
+    "requests": 1,
+    "params": {
+      "ip": "10.118.119.124",
+      "productId": 22
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S05-02",
+    "seed": "dev-2026-11-12:S05:2",
+    "scenario": "S05",
+    "requests": 1,
+    "params": {
+      "ip": "10.245.127.207",
+      "productId": 40,
+      "threshold": 50
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 50,
+      "weights": [
+        50
+      ],
+      "threshold": 50,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S04-00",
+    "seed": "dev-2026-11-12:S04:0",
+    "scenario": "S04",
+    "requests": 1,
+    "params": {
+      "ip": "10.216.44.166",
+      "productId": 37
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "monitor",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S10-01",
+    "seed": "dev-2026-11-12:S10:1",
+    "scenario": "S10",
+    "requests": 1,
+    "params": {
+      "ms": 500
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "latency",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S09-02",
+    "seed": "dev-2026-11-12:S09:2",
+    "scenario": "S09",
+    "requests": 27,
+    "evaluatedRequestIndex": 26,
+    "params": {
+      "background": 25,
+      "errors": 3,
+      "gapSeconds": 119,
+      "errors2": 3
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 1
+      },
+      "causalTraceIds": "bursts"
+    }
+  },
+  {
+    "id": "dev-S03-00",
+    "seed": "dev-2026-11-12:S03:0",
+    "scenario": "S03",
+    "requests": 61,
+    "evaluatedRequestIndex": 60,
+    "params": {
+      "ip": "10.208.51.210",
+      "productId": 14,
+      "count": 61
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 60,
+      "weights": [
+        40,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "dev-S04-02",
+    "seed": "dev-2026-11-12:S04:2",
+    "scenario": "S04",
+    "requests": 1,
+    "params": {
+      "ip": "10.227.78.150",
+      "productId": 19
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "monitor",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S01-02",
+    "seed": "dev-2026-11-12:S01:2",
+    "scenario": "S01",
+    "requests": 1,
+    "params": {
+      "ip": "10.53.54.52",
+      "productId": 50
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S14-01",
+    "seed": "dev-2026-11-12:S14:1",
+    "scenario": "S14",
+    "requests": 0,
+    "params": {
+      "traceId": "d8b3a92927b4007892bafff3ce23276a"
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [],
+      "httpStatus": 404
+    }
+  },
+  {
+    "id": "dev-S01-01",
+    "seed": "dev-2026-11-12:S01:1",
+    "scenario": "S01",
+    "requests": 1,
+    "params": {
+      "ip": "10.225.167.136",
+      "productId": 7
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S05-00",
+    "seed": "dev-2026-11-12:S05:0",
+    "scenario": "S05",
+    "requests": 1,
+    "params": {
+      "ip": "10.223.130.180",
+      "productId": 17,
+      "threshold": 50
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 50,
+      "weights": [
+        50
+      ],
+      "threshold": 50,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S12-03",
+    "seed": "dev-2026-11-12:S12:3",
+    "scenario": "S12",
+    "requests": 1,
+    "params": {
+      "calls": [
+        {
+          "kind": "ok"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S08-02",
+    "seed": "dev-2026-11-12:S08:2",
+    "scenario": "S08",
+    "requests": 23,
+    "evaluatedRequestIndex": 22,
+    "params": {
+      "background": 22,
+      "errors": 4
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "evaluated"
+    }
+  },
+  {
+    "id": "dev-S10-00",
+    "seed": "dev-2026-11-12:S10:0",
+    "scenario": "S10",
+    "requests": 1,
+    "params": {
+      "ms": 500
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "latency",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S02-02",
+    "seed": "dev-2026-11-12:S02:2",
+    "scenario": "S02",
+    "requests": 26,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "ip": "10.89.132.215",
+      "productIds": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 80,
+      "weights": [
+        60,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "dev-S10-03",
+    "seed": "dev-2026-11-12:S10:3",
+    "scenario": "S10",
+    "requests": 1,
+    "params": {
+      "ms": 504
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "latency",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S14-03",
+    "seed": "dev-2026-11-12:S14:3",
+    "scenario": "S14",
+    "requests": 0,
+    "params": {
+      "traceId": "fe68ee47d9b2615dd44b8105a0c3fd9c"
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [],
+      "httpStatus": 404
+    }
+  },
+  {
+    "id": "dev-S14-02",
+    "seed": "dev-2026-11-12:S14:2",
+    "scenario": "S14",
+    "requests": 0,
+    "params": {
+      "traceId": "f86ea5f6013808e22c3833caf3724fdd"
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [],
+      "httpStatus": 404
+    }
+  },
+  {
+    "id": "dev-S12-01",
+    "seed": "dev-2026-11-12:S12:1",
+    "scenario": "S12",
+    "requests": 1,
+    "params": {
+      "calls": [
+        {
+          "kind": "ok"
+        },
+        {
+          "kind": "ok"
+        },
+        {
+          "kind": "slow",
+          "ms": 450
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S11-00",
+    "seed": "dev-2026-11-12:S11:0",
+    "scenario": "S11",
+    "requests": 1,
+    "params": {
+      "durationMs": 80,
+      "message": "fallback configuration loaded"
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S08-03",
+    "seed": "dev-2026-11-12:S08:3",
+    "scenario": "S08",
+    "requests": 26,
+    "evaluatedRequestIndex": 25,
+    "params": {
+      "background": 25,
+      "errors": 4
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "evaluated"
+    }
+  },
+  {
+    "id": "dev-S05-01",
+    "seed": "dev-2026-11-12:S05:1",
+    "scenario": "S05",
+    "requests": 1,
+    "params": {
+      "ip": "10.145.121.254",
+      "productId": 35,
+      "threshold": 50
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 50,
+      "weights": [
+        50
+      ],
+      "threshold": 50,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S05-03",
+    "seed": "dev-2026-11-12:S05:3",
+    "scenario": "S05",
+    "requests": 1,
+    "params": {
+      "ip": "10.47.59.111",
+      "productId": 11,
+      "threshold": 49
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 50,
+      "weights": [
+        50
+      ],
+      "threshold": 49,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S10-02",
+    "seed": "dev-2026-11-12:S10:2",
+    "scenario": "S10",
+    "requests": 1,
+    "params": {
+      "ms": 682
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "latency",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S09-03",
+    "seed": "dev-2026-11-12:S09:3",
+    "scenario": "S09",
+    "requests": 24,
+    "evaluatedRequestIndex": 23,
+    "params": {
+      "background": 22,
+      "errors": 4,
+      "gapSeconds": 119,
+      "errors2": 3
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 2,
+        "suppressed": 1
+      },
+      "causalTraceIds": "bursts"
+    }
+  },
+  {
+    "id": "dev-S11-02",
+    "seed": "dev-2026-11-12:S11:2",
+    "scenario": "S11",
+    "requests": 1,
+    "params": {
+      "durationMs": 79,
+      "message": "retrying upstream call after soft failure"
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S03-02",
+    "seed": "dev-2026-11-12:S03:2",
+    "scenario": "S03",
+    "requests": 71,
+    "evaluatedRequestIndex": 60,
+    "params": {
+      "ip": "10.146.138.79",
+      "productId": 4,
+      "count": 71
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 60,
+      "weights": [
+        40,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "dev-S07-03",
+    "seed": "dev-2026-11-12:S07:3",
+    "scenario": "S07",
+    "requests": 23,
+    "evaluatedRequestIndex": 22,
+    "params": {
+      "background": 22,
+      "errors": 2
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S02-01",
+    "seed": "dev-2026-11-12:S02:1",
+    "scenario": "S02",
+    "requests": 21,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "ip": "10.178.207.71",
+      "productIds": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 80,
+      "weights": [
+        60,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "dev-S12-00",
+    "seed": "dev-2026-11-12:S12:0",
+    "scenario": "S12",
+    "requests": 1,
+    "params": {
+      "calls": [
+        {
+          "kind": "slow",
+          "ms": 450
+        },
+        {
+          "kind": "slow",
+          "ms": 401
+        },
+        {
+          "kind": "slow",
+          "ms": 409
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S07-01",
+    "seed": "dev-2026-11-12:S07:1",
+    "scenario": "S07",
+    "requests": 22,
+    "evaluatedRequestIndex": 21,
+    "params": {
+      "background": 21,
+      "errors": 2
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S13-02",
+    "seed": "dev-2026-11-12:S13:2",
+    "scenario": "S13",
+    "requests": 7,
+    "evaluatedRequestIndex": 6,
+    "params": {
+      "ips": [
+        "10.245.212.249",
+        "10.83.228.108",
+        "10.99.161.205",
+        "10.150.60.242",
+        "10.236.150.220",
+        "10.241.132.20",
+        "10.244.160.63"
+      ],
+      "productId": 30
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 2,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "dev-S09-00",
+    "seed": "dev-2026-11-12:S09:0",
+    "scenario": "S09",
+    "requests": 22,
+    "evaluatedRequestIndex": 21,
+    "params": {
+      "background": 20,
+      "errors": 4,
+      "gapSeconds": 70,
+      "errors2": 4
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 2,
+        "suppressed": 1
+      },
+      "causalTraceIds": "bursts"
+    }
+  },
+  {
+    "id": "dev-S02-03",
+    "seed": "dev-2026-11-12:S02:3",
+    "scenario": "S02",
+    "requests": 28,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "ip": "10.246.126.221",
+      "productIds": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32
+      ]
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 80,
+      "weights": [
+        60,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "dev-S13-00",
+    "seed": "dev-2026-11-12:S13:0",
+    "scenario": "S13",
+    "requests": 6,
+    "evaluatedRequestIndex": 5,
+    "params": {
+      "ips": [
+        "10.222.32.178",
+        "10.245.102.251",
+        "10.35.71.14",
+        "10.122.203.137",
+        "10.242.198.101",
+        "10.46.14.201"
+      ],
+      "productId": 8
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 2,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "dev-S11-03",
+    "seed": "dev-2026-11-12:S11:3",
+    "scenario": "S11",
+    "requests": 1,
+    "params": {
+      "durationMs": 44,
+      "message": "retrying upstream call after soft failure"
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S12-02",
+    "seed": "dev-2026-11-12:S12:2",
+    "scenario": "S12",
+    "requests": 1,
+    "params": {
+      "calls": [
+        {
+          "kind": "slow",
+          "ms": 209
+        },
+        {
+          "kind": "slow",
+          "ms": 408
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S03-03",
+    "seed": "dev-2026-11-12:S03:3",
+    "scenario": "S03",
+    "requests": 74,
+    "evaluatedRequestIndex": 60,
+    "params": {
+      "ip": "10.240.209.75",
+      "productId": 3,
+      "count": 74
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 60,
+      "weights": [
+        40,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "dev-S07-02",
+    "seed": "dev-2026-11-12:S07:2",
+    "scenario": "S07",
+    "requests": 25,
+    "evaluatedRequestIndex": 24,
+    "params": {
+      "background": 24,
+      "errors": 2
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S01-00",
+    "seed": "dev-2026-11-12:S01:0",
+    "scenario": "S01",
+    "requests": 1,
+    "params": {
+      "ip": "10.113.246.110",
+      "productId": 24
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S06-00",
+    "seed": "dev-2026-11-12:S06:0",
+    "scenario": "S06",
+    "requests": 11,
+    "evaluatedRequestIndex": 10,
+    "params": {
+      "background": 10
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "dev-S14-00",
+    "seed": "dev-2026-11-12:S14:0",
+    "scenario": "S14",
+    "requests": 0,
+    "params": {
+      "traceId": "845963ad7e08e10366be2006d803d1f8"
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [],
+      "httpStatus": 404
+    }
+  }
+]
