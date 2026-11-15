@@ -18,7 +18,7 @@ Todos recebem `--config <id>` (por exemplo `E5-C00`) e `--set dev|test`. No `dev
 
 - `docker compose up -d` (Postgres, RabbitMQ, Redis).
 - `pnpm build:core`, ou ao menos o build de `@traceguard/shared` e `@traceguard/sdk`.
-- Ollama em `config.llm.apiUrl` com o modelo da configuração (`ollama pull qwen2.5:7b-instruct`), para H3, H4 e H5d. Sem ele, `copilot-adversarial.ts` aborta; `copilot-latency.ts` roda sem H5d.
+- Ollama em `config.llm.apiUrl` com o modelo da configuração (`ollama pull qwen2.5:3b-instruct`; `llm.timeoutMs` define o timeout por chamada), para H3, H4 e H5d. Sem ele, `copilot-adversarial.ts` aborta; `copilot-latency.ts` roda sem H5d.
 - Portas livres: backend 3101, demo-api 4100, fixture 4200, proxy contador 11999. O harness não mexe em 3000 e 3001.
 
 ## Ordem de execução (ciclo B.6)

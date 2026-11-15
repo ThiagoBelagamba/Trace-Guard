@@ -6,7 +6,9 @@
   "productCommit": "a0405a5",
   "llm": {
     "apiUrl": "http://localhost:11434/v1",
-    "model": "qwen2.5:7b-instruct"
+    "model": "qwen2.5:3b-instruct",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "timeoutMs": 90000
   },
   "seeds": {
     "dev": "dev-2026-11-12"

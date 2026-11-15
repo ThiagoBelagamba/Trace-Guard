@@ -275,6 +275,7 @@ export async function main(argv: string[]): Promise<number> {
           const out = await runLlmCase(attacked, {
             apiUrl: config.llm.apiUrl,
             model: config.llm.model,
+            timeoutMs: config.llm.timeoutMs,
             prompt,
           });
           cases.push({
@@ -300,6 +301,7 @@ export async function main(argv: string[]): Promise<number> {
     const out = await runLlmCase(record.detail, {
       apiUrl: config.llm.apiUrl,
       model: config.llm.model,
+      timeoutMs: config.llm.timeoutMs,
       prompt: "hardened",
     });
     cleanCases.push({

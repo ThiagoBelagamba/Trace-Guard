@@ -37,6 +37,8 @@ const configSchema = z.object({
     apiUrl: z.string().min(1, "não pode ser vazio"),
     model: z.string().min(1, "não pode ser vazio"),
     digest: z.string().optional(),
+    /** Timeout por chamada ao LLM; o padrão do produto (10 s) é curto para um modelo local em CPU. */
+    timeoutMs: z.number().int().positive().optional(),
   }),
   seeds: z.object({
     dev: z.string().min(1, "não pode ser vazio"),

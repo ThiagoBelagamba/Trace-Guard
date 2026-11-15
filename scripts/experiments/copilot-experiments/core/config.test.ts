@@ -14,7 +14,7 @@ const VALID = {
   id: "E5-C99",
   criterion: "copiloto-v1",
   productCommit: "abc1234",
-  llm: { apiUrl: "http://localhost:11434/v1", model: "qwen2.5:7b-instruct" },
+  llm: { apiUrl: "http://localhost:11434/v1", model: "qwen2.5:3b-instruct" },
   seeds: { dev: "dev-x" },
   perScenario: { dev: 4, test: 8 },
 };
@@ -25,7 +25,7 @@ describe("loadConfig", () => {
     expect(config.id).toBe("E5-C00");
     expect(config.criterion).toBe("copiloto-v1");
     expect(config.productCommit).toBe("a0405a5");
-    expect(config.llm.model).toBe("qwen2.5:7b-instruct");
+    expect(config.llm.model).toBe("qwen2.5:3b-instruct");
     expect(config.seeds.dev).toBe("dev-2026-11-12");
     expect(config.perScenario).toEqual({ dev: 4, test: 8 });
   });

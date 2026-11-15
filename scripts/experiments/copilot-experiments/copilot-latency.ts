@@ -346,6 +346,7 @@ async function measureH5d(
       AI_MODEL: config.llm.model,
       AI_INSIGHT_CACHE_TTL_MS: "1",
       AI_MAX_CALLS_PER_MINUTE: "1000",
+      AI_TIMEOUT_MS: String(config.llm.timeoutMs ?? 10_000),
     });
     proxy.reset();
 
