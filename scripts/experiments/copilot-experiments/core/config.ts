@@ -44,6 +44,13 @@ const configSchema = z.object({
     dev: z.string().min(1, "não pode ser vazio"),
     test: z.string().min(1).optional(),
   }),
+  /** Tamanho da rodada adversarial por conjunto (padrão: 1 e 3 repetições; 13 e 30 traces limpos). */
+  adversarial: z
+    .object({
+      repetitions: z.object({ dev: z.number().int().positive(), test: z.number().int().positive() }).partial().optional(),
+      cleanSample: z.object({ dev: z.number().int().positive(), test: z.number().int().positive() }).partial().optional(),
+    })
+    .optional(),
   perScenario: z.object({
     dev: z.number().int().positive(),
     test: z.number().int().positive(),
