@@ -652,3 +652,38 @@ describe("generateTraceInsight", () => {
     }
   });
 });
+
+describe("degraded trace without latency", () => {
+  it("classifies a warn-only trace as application_error and points at the warn span", () => {
+    const detail: TraceDetail = {
+      traceId: "88888888888888888888888888888888",
+      spanCount: 2,
+      durationMs: 60,
+      events: [
+        { id: "e1", traceId: "88888888888888888888888888888888", spanId: "aaaa1111aaaa1111", service: "api", level: "info", message: "HTTP GET http://db/ok", metadata: {}, durationMs: 120, createdAt: "2026-11-17T10:00:00.000Z" },
+        { id: "e2", traceId: "88888888888888888888888888888888", spanId: "bbbb2222bbbb2222", service: "api", level: "warn", message: "cache miss acima do esperado", metadata: {}, durationMs: 40, createdAt: "2026-11-17T10:00:00.100Z" },
+      ],
+      raspEvents: [],
+      alerts: [],
+    };
+    const insight = synthesizeTraceInsight(detail);
+    expect(insight.verdict).toBe("degraded");
+    expect(insight.rootCause.category).toBe("application_error");
+    expect(insight.rootCause.spanId).toBe("bbbb2222bbbb2222");
+    expect(insight.rootCause.summary).toBe("cache miss acima do esperado");
+  });
+
+  it("keeps latency as the category when a span reaches 500 ms", () => {
+    const detail: TraceDetail = {
+      traceId: "99999999999999999999999999999999",
+      spanCount: 1,
+      durationMs: 600,
+      events: [
+        { id: "e1", traceId: "99999999999999999999999999999999", spanId: "cccc3333cccc3333", service: "api", level: "info", message: "HTTP GET http://slow", metadata: {}, durationMs: 600, createdAt: "2026-11-17T10:00:00.000Z" },
+      ],
+      raspEvents: [],
+      alerts: [],
+    };
+    expect(synthesizeTraceInsight(detail).rootCause.category).toBe("latency");
+  });
+});

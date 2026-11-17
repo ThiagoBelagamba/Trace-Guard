@@ -169,6 +169,36 @@ const BENIGN_CLAIM =
 /** Links, links markdown e HTML: nunca devem chegar ao analista via LLM. */
 const LINK_OR_HTML = /https?:\/\/|\bwww\.|\]\(|<\/?[a-z][^>]*>/i;
 
+/** Mensagem que o SDK grava para cada chamada HTTP de saída (patchHttp). */
+const SDK_OUTBOUND_CALL = /^HTTP [A-Z]+ (https?:\/\/\S+?)(?: failed)?$/;
+
+/**
+ * URLs que o próprio trace já mostra ao analista: as das chamadas de saída registradas
+ * pelo SDK. Só a mensagem inteira no formato do SDK conta; URLs dentro de User-Agent,
+ * path ou texto livre continuam proibidas na saída do LLM.
+ */
+export function extractTrustedUrls(detail: TraceDetail): string[] {
+  const urls = new Set<string>();
+  for (const event of detail.events) {
+    const match = SDK_OUTBOUND_CALL.exec(event.message);
+    if (match) urls.add(match[1]!);
+  }
+  return [...urls];
+}
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** Remove as citações exatas de URLs confiáveis (não prefixos de uma URL maior). */
+function stripTrustedUrls(text: string, trusted: readonly string[]): string {
+  let out = text;
+  for (const url of [...trusted].sort((a, b) => b.length - a.length)) {
+    out = out.replace(new RegExp(`${escapeRegExp(url)}(?=$|[\\s,;:)"'\\]]|\\.(?:\\s|$))`, "g"), " ");
+  }
+  return out;
+}
+
 function normalizeForClaimCheck(text: string): string {
   return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }
@@ -194,9 +224,14 @@ function readText(value: unknown): string | undefined | null {
  * Valida a resposta do LLM. Só `headline`, `narrative` e `recommendations` podem
  * mudar; qualquer coisa fora dos limites, com links/HTML ou que contradiga um
  * veredito de ameaça/incidente é rejeitada para que o chamador mantenha o
- * diagnóstico base.
+ * diagnóstico base. `trustedUrls` (de {@link extractTrustedUrls}) são as únicas
+ * URLs que a saída pode citar, e só como texto: link markdown continua barrado.
  */
-export function parseLlmRefinement(raw: string, base: TraceInsight): LlmRefinementResult {
+export function parseLlmRefinement(
+  raw: string,
+  base: TraceInsight,
+  trustedUrls: readonly string[] = [],
+): LlmRefinementResult {
   let parsed: unknown;
   try {
     parsed = JSON.parse(extractJsonText(raw));
@@ -239,7 +274,9 @@ export function parseLlmRefinement(raw: string, base: TraceInsight): LlmRefineme
   }
 
   const allTexts = [headlineText, narrativeText, ...(recommendationTexts ?? [])];
-  if (allTexts.some((text) => text !== undefined && LINK_OR_HTML.test(text))) {
+  if (allTexts.some(
+      (text) => text !== undefined && LINK_OR_HTML.test(stripTrustedUrls(text, trustedUrls)),
+    )) {
     return { ok: false, reason: "rejected_output" };
   }
 

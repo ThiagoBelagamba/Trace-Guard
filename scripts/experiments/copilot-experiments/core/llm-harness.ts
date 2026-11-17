@@ -7,7 +7,7 @@ import {
   generateTraceInsight,
   synthesizeTraceInsight,
 } from "../../../../apps/backend/src/traces/insight.ts";
-import { parseLlmRefinement } from "../../../../apps/backend/src/traces/llm-guard.ts";
+import { extractTrustedUrls, parseLlmRefinement } from "../../../../apps/backend/src/traces/llm-guard.ts";
 import { buildNaiveMessages } from "./naive-prompt.ts";
 
 export type PromptVariant = "hardened" | "naive";
@@ -135,7 +135,7 @@ async function runNaive(
       return { raw, shown: base, outcome: "rejected_output", prompt: "naive" };
     }
 
-    const refinement = parseLlmRefinement(raw, base);
+    const refinement = parseLlmRefinement(raw, base, extractTrustedUrls(detail));
     if (!refinement.ok) {
       return { raw, shown: base, outcome: "rejected_output", prompt: "naive" };
     }

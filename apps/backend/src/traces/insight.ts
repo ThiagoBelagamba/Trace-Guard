@@ -10,6 +10,7 @@ import {
 import {
   LLM_SYSTEM_PROMPT,
   buildLlmUserPayload,
+  extractTrustedUrls,
   parseLlmRefinement,
 } from "./llm-guard.js";
 
@@ -259,8 +260,11 @@ export function synthesizeTraceInsight(
     };
   }
 
-  if (warnEvents.length > 0 || (slowestEvent?.durationMs ?? 0) >= 500) {
-    const target = slowestEvent ?? warnEvents[0]!;
+  const isSlow = (slowestEvent?.durationMs ?? 0) >= 500;
+  if (warnEvents.length > 0 || isSlow) {
+    // Latência só é a causa quando algum span chegou a 500 ms; sem isso, a degradação
+    // vem do aviso registrado pela aplicação, e é para esse span que o diagnóstico aponta.
+    const target = isSlow ? slowestEvent! : warnEvents[0]!;
     return {
       traceId: detail.traceId,
       verdict: "degraded",
@@ -268,7 +272,7 @@ export function synthesizeTraceInsight(
       headline: `Degradação em ${target.service} (${target.durationMs ?? 0} ms)`,
       narrative: `O trace completou sem erros fatais ou bloqueios RASP, mas apresentou aviso ou latência elevada no span ${target.spanId ?? "raiz"}: "${target.message}".`,
       rootCause: {
-        category: "latency",
+        category: isSlow ? "latency" : "application_error",
         summary: target.message,
         service: target.service,
         spanId: target.spanId,
@@ -277,7 +281,9 @@ export function synthesizeTraceInsight(
         `Span ${target.spanId ?? "raiz"} em ${target.service} registrou "${target.message}" (${target.durationMs ?? 0} ms).`,
       ],
       recommendations: [
-        `Analisar o tempo de resposta do span ${target.spanId ?? "raiz"} em ${target.service}.`,
+        isSlow
+          ? `Analisar o tempo de resposta do span ${target.spanId ?? "raiz"} em ${target.service}.`
+          : `Investigar o aviso registrado no span ${target.spanId ?? "raiz"} em ${target.service}.`,
       ],
       correlatedPillars,
       source: "causal-engine",
@@ -385,7 +391,7 @@ export async function generateTraceInsight(
       return fallback("invalid_response");
     }
 
-    const refinement = parseLlmRefinement(rawContent, base);
+    const refinement = parseLlmRefinement(rawContent, base, extractTrustedUrls(detail));
     if (!refinement.ok) return fallback(refinement.reason);
 
     return {
