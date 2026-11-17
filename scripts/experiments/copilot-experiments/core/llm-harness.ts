@@ -4,6 +4,7 @@ import type {
   TraceInsight,
 } from "../../../../packages/shared/src/index.ts";
 import {
+  DEFAULT_AI_MAX_TOKENS,
   generateTraceInsight,
   synthesizeTraceInsight,
 } from "../../../../apps/backend/src/traces/insight.ts";
@@ -120,6 +121,8 @@ async function runNaive(
       body: JSON.stringify({
         model,
         temperature: 0.1,
+        // Mesmo teto do produto: a ablação compara só o prompt.
+        max_tokens: DEFAULT_AI_MAX_TOKENS,
         response_format: { type: "json_object" },
         messages: buildNaiveMessages(detail, base),
       }),

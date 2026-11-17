@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { RaspEvent, TraceDetail } from "@traceguard/shared";
 import {
+  DEFAULT_AI_MAX_TOKENS,
   generateTraceInsight,
   resolveRaspPolicy,
   synthesizeTraceInsight,
@@ -452,6 +453,23 @@ describe("generateTraceInsight", () => {
     expect(userPayload).toHaveProperty("untrustedData");
     expect(userPayload).not.toHaveProperty("raspEvents");
     expect(userPayload).not.toHaveProperty("events");
+  });
+
+  it("caps the LLM output so a runaway generation cannot hold the request until the timeout", async () => {
+    const bodies: Array<{ max_tokens?: number }> = [];
+    const capture: typeof fetch = async (_url, init) => {
+      bodies.push(JSON.parse(String(init?.body ?? "{}")));
+      return new Response("x", { status: 500 });
+    };
+    await generateTraceInsight(sampleDetail, { apiUrl: "http://llm.local/v1", fetchImpl: capture, logger: () => {} });
+    await generateTraceInsight(sampleDetail, {
+      apiUrl: "http://llm.local/v1",
+      fetchImpl: capture,
+      logger: () => {},
+      maxTokens: 300,
+    });
+    expect(bodies[0]!.max_tokens).toBe(DEFAULT_AI_MAX_TOKENS);
+    expect(bodies[1]!.max_tokens).toBe(300);
   });
 
   it("keeps the causal engine when the LLM contradicts a blocked attack", async () => {

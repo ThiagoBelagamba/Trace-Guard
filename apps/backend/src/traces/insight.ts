@@ -321,12 +321,21 @@ export interface GenerateInsightOptions {
   apiKey?: string;
   model?: string;
   timeoutMs?: number;
+  /** Teto de tokens da resposta (padrão `AI_MAX_TOKENS` ou 1024). */
+  maxTokens?: number;
   fetchImpl?: typeof fetch;
   /** Destino do log de fallback do LLM (padrão: `console.warn`). */
   logger?: (message: string) => void;
 }
 
 const DEFAULT_AI_TIMEOUT_MS = 10_000;
+/**
+ * Teto da resposta do LLM. A saída válida tem no máximo ~1.900 caracteres (headline 160,
+ * narrative 800, 5 recomendações); sem teto, um modelo em ciclo (texto malicioso longo
+ * repetido) gera até o timeout. Com o teto, a resposta cortada é JSON inválido e cai no
+ * fallback determinístico.
+ */
+export const DEFAULT_AI_MAX_TOKENS = 1024;
 
 function isTimeoutError(error: unknown): boolean {
   return (
@@ -355,6 +364,8 @@ export async function generateTraceInsight(
   const fetchImpl = options?.fetchImpl ?? fetch;
   const timeoutMs =
     options?.timeoutMs ?? (Number(process.env.AI_TIMEOUT_MS) || DEFAULT_AI_TIMEOUT_MS);
+  const maxTokens =
+    options?.maxTokens ?? (Number(process.env.AI_MAX_TOKENS) || DEFAULT_AI_MAX_TOKENS);
   const logger = options?.logger ?? ((message: string) => console.warn(message));
 
   const fallback = (reason: LlmFallbackReason): TraceInsight => {
@@ -372,6 +383,7 @@ export async function generateTraceInsight(
       body: JSON.stringify({
         model,
         temperature: 0.1,
+        max_tokens: maxTokens,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: LLM_SYSTEM_PROMPT },

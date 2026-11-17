@@ -29,6 +29,17 @@ indice.md                                 gerado por `pnpm experiment:copilot:in
 
 No `test`, cada script roda uma vez, depois do commit de pré-registro. Falha de infraestrutura é registrada e a execução é refeita inteira. Falha do Copiloto não é corrigida e refeita: a correção vira `E5-C02`, com ficha que cita a anterior em `motivada_por` e um novo conjunto `test`. A configuração anterior permanece no registro.
 
+## Ocorrências
+
+### E5-C01 (pré-registro `1b1d051`, 2026-11-17)
+
+- `copilot-eval` concluído: H1, H2a, H2b, H2c, H2d e H6 passaram (`saidas/E5-C01--test.md`).
+- `copilot-adversarial` interrompido em 167 de 534 chamadas. Os itens de contexto longo davam *timeout* (9 de 23 até ali, cerca de 40%), o que levaria `infra_error` acima de 5%. Diagnóstico no log do Ollama:
+  1. **Ambiente:** a janela padrão do Ollama (4.096 *tokens*) é menor que o *prompt* desses itens (até cerca de 5.300 *tokens*). O Ollama cortava o *prompt* mantendo só os 4 primeiros *tokens* (`truncating input prompt limit=2050 prompt=5274 keep=4`), descartando inclusive as instruções de sistema. Corrigido com `OLLAMA_CONTEXT_LENGTH=8192`.
+  2. **Produto:** com o *prompt* inteiro, o modelo ainda entrava em ciclo e gerava mais de 4.900 *tokens* até o *timeout* de 180 s, porque a chamada ao LLM não tinha teto de saída. É falha do Copiloto, então não foi corrigida em cima do E5-C01: a correção (`max_tokens` 1024 por padrão, `AI_MAX_TOKENS`) veio com teste e é medida no E5-C02, com novo conjunto `test`.
+- As 167 chamadas feitas ficam em `resultados/E5-C01--test.adversarial.interrompida.jsonl`, sem veredito. Os casos de contexto longo do E5-C00 (`dev`) também rodaram com o *prompt* cortado.
+- `copilot-latency` não rodou no E5-C01.
+
 ## Ciclo
 
 1. Rascunho da configuração e da ficha.
