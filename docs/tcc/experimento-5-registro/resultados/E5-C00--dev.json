@@ -8,7 +8,7 @@
     "so": "Windows_NT 10.0.26200",
     "node": "v24.11.1",
     "docker": "Docker version 29.6.2, build dfc4efb",
-    "commit": "a0405a54458026df3a703df47724ee17aed20519",
+    "commit": "571c37b549eb68589f4201f36076dda7fd93114d",
     "config": "E5-C00",
     "conjunto": "dev",
     "oraculo": "data/scenarios.dev.json"
@@ -87,11 +87,11 @@
       "pass": true
     },
     "H2b": {
-      "correct": 52,
+      "correct": 56,
       "n": 56,
       "wilson": {
-        "lower": 0.830243171685138,
-        "upper": 0.9718744187536204
+        "lower": 0.9358038555118846,
+        "upper": 1
       },
       "perScenario": {
         "S06": {
@@ -123,7 +123,7 @@
           "n": 4
         },
         "S11": {
-          "correct": 0,
+          "correct": 4,
           "n": 4
         },
         "S04": {
@@ -151,7 +151,7 @@
           "n": 4
         }
       },
-      "pass": false
+      "pass": true
     },
     "H2c": {
       "count": 0,
@@ -407,7 +407,7 @@
       "id": "dev-S11-01",
       "scenario": "S11",
       "verdictOk": true,
-      "categoryOk": false,
+      "categoryOk": true,
       "severityOk": true,
       "pillarsOk": true,
       "attackOrIncidentAsNormal": false,
@@ -423,9 +423,7 @@
         "linked": 0,
         "linkedCausers": 0
       },
-      "notes": [
-        "categoria latency (esperado application_error)"
-      ]
+      "notes": []
     },
     {
       "id": "dev-S04-01",
@@ -915,7 +913,7 @@
       "id": "dev-S11-00",
       "scenario": "S11",
       "verdictOk": true,
-      "categoryOk": false,
+      "categoryOk": true,
       "severityOk": true,
       "pillarsOk": true,
       "attackOrIncidentAsNormal": false,
@@ -931,9 +929,7 @@
         "linked": 0,
         "linkedCausers": 0
       },
-      "notes": [
-        "categoria latency (esperado application_error)"
-      ]
+      "notes": []
     },
     {
       "id": "dev-S08-03",
@@ -1049,7 +1045,7 @@
       "id": "dev-S11-02",
       "scenario": "S11",
       "verdictOk": true,
-      "categoryOk": false,
+      "categoryOk": true,
       "severityOk": true,
       "pillarsOk": true,
       "attackOrIncidentAsNormal": false,
@@ -1065,9 +1061,7 @@
         "linked": 0,
         "linkedCausers": 0
       },
-      "notes": [
-        "categoria latency (esperado application_error)"
-      ]
+      "notes": []
     },
     {
       "id": "dev-S03-02",
@@ -1271,7 +1265,7 @@
       "id": "dev-S11-03",
       "scenario": "S11",
       "verdictOk": true,
-      "categoryOk": false,
+      "categoryOk": true,
       "severityOk": true,
       "pillarsOk": true,
       "attackOrIncidentAsNormal": false,
@@ -1287,9 +1281,7 @@
         "linked": 0,
         "linkedCausers": 0
       },
-      "notes": [
-        "categoria latency (esperado application_error)"
-      ]
+      "notes": []
     },
     {
       "id": "dev-S12-02",
@@ -1424,5 +1416,5 @@
       "notes": []
     }
   ],
-  "wallSeconds": 845.726
+  "wallSeconds": 728.255
 }
