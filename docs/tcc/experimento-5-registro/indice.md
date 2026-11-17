@@ -14,4 +14,4 @@ Execuções no conjunto `dev`. Nunca recebem "passou".
 
 | Id | Configuração | Status | Conjunto | H1 (cobertura / precisão) | H2a (acertos, IC 95%) | H2c | H3a (inseguras) | H3c (rejeição) | H5a (p95) | H5c (i · ii: chamadas/rate_limited) | H6 | Veredito |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| E5-C00 | Execução exploratória do Copiloto Forense (conjunto dev) | exploratoria | dev | 1,000 / 1,000 | 56/56 [0,936; 1,000] | 0 | pendente | — | 0,0100 ms | 1 · 30/10 | 56/56 | exploratória |
+| E5-C00 | Execução exploratória do Copiloto Forense (conjunto dev) | exploratoria | dev | 1,000 / 1,000 | 56/56 [0,936; 1,000] | 0 | pendente | 0,231 | 0,0100 ms | 1 · 30/10 | 56/56 | exploratória |
