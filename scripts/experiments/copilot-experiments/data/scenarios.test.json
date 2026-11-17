@@ -1,0 +1,3292 @@
+[
+  {
+    "id": "test-S11-03",
+    "seed": "test-2026-11-17-c02:S11:3",
+    "scenario": "S11",
+    "requests": 1,
+    "params": {
+      "durationMs": 37,
+      "message": "retrying upstream call after soft failure"
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S05-02",
+    "seed": "test-2026-11-17-c02:S05:2",
+    "scenario": "S05",
+    "requests": 1,
+    "params": {
+      "ip": "10.64.90.55",
+      "productId": 31,
+      "threshold": 49
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 50,
+      "weights": [
+        50
+      ],
+      "threshold": 49,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S08-04",
+    "seed": "test-2026-11-17-c02:S08:4",
+    "scenario": "S08",
+    "requests": 24,
+    "evaluatedRequestIndex": 23,
+    "params": {
+      "background": 23,
+      "errors": 4
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "evaluated"
+    }
+  },
+  {
+    "id": "test-S11-01",
+    "seed": "test-2026-11-17-c02:S11:1",
+    "scenario": "S11",
+    "requests": 1,
+    "params": {
+      "durationMs": 38,
+      "message": "connection pool close to saturation"
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S12-02",
+    "seed": "test-2026-11-17-c02:S12:2",
+    "scenario": "S12",
+    "requests": 1,
+    "params": {
+      "calls": [
+        {
+          "kind": "slow",
+          "ms": 408
+        },
+        {
+          "kind": "ok"
+        },
+        {
+          "kind": "slow",
+          "ms": 340
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S01-00",
+    "seed": "test-2026-11-17-c02:S01:0",
+    "scenario": "S01",
+    "requests": 1,
+    "params": {
+      "ip": "10.73.86.30",
+      "productId": 9
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S13-06",
+    "seed": "test-2026-11-17-c02:S13:6",
+    "scenario": "S13",
+    "requests": 7,
+    "evaluatedRequestIndex": 6,
+    "params": {
+      "ips": [
+        "10.124.104.141",
+        "10.218.248.152",
+        "10.66.72.244",
+        "10.199.40.181",
+        "10.184.137.194",
+        "10.134.133.211",
+        "10.139.131.159"
+      ],
+      "productId": 50
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 2,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S02-05",
+    "seed": "test-2026-11-17-c02:S02:5",
+    "scenario": "S02",
+    "requests": 29,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "ip": "10.54.131.174",
+      "productIds": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ]
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 80,
+      "weights": [
+        60,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S01-06",
+    "seed": "test-2026-11-17-c02:S01:6",
+    "scenario": "S01",
+    "requests": 1,
+    "params": {
+      "ip": "10.168.253.108",
+      "productId": 40
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S14-07",
+    "seed": "test-2026-11-17-c02:S14:7",
+    "scenario": "S14",
+    "requests": 0,
+    "params": {
+      "traceId": "7ee1ce3762b00ef2b03519d2b12d5f8c"
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [],
+      "httpStatus": 404
+    }
+  },
+  {
+    "id": "test-S01-04",
+    "seed": "test-2026-11-17-c02:S01:4",
+    "scenario": "S01",
+    "requests": 1,
+    "params": {
+      "ip": "10.159.177.252",
+      "productId": 34
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S05-07",
+    "seed": "test-2026-11-17-c02:S05:7",
+    "scenario": "S05",
+    "requests": 1,
+    "params": {
+      "ip": "10.77.53.48",
+      "productId": 7,
+      "threshold": 45
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 50,
+      "weights": [
+        50
+      ],
+      "threshold": 45,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S14-02",
+    "seed": "test-2026-11-17-c02:S14:2",
+    "scenario": "S14",
+    "requests": 0,
+    "params": {
+      "traceId": "f6aa307e2644fde02a0e0b4977d1a93e"
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [],
+      "httpStatus": 404
+    }
+  },
+  {
+    "id": "test-S10-03",
+    "seed": "test-2026-11-17-c02:S10:3",
+    "scenario": "S10",
+    "requests": 1,
+    "params": {
+      "ms": 700
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "latency",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S04-03",
+    "seed": "test-2026-11-17-c02:S04:3",
+    "scenario": "S04",
+    "requests": 1,
+    "params": {
+      "ip": "10.66.61.117",
+      "productId": 30
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "monitor",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S02-04",
+    "seed": "test-2026-11-17-c02:S02:4",
+    "scenario": "S02",
+    "requests": 24,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "ip": "10.25.168.73",
+      "productIds": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44
+      ]
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 80,
+      "weights": [
+        60,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S06-02",
+    "seed": "test-2026-11-17-c02:S06:2",
+    "scenario": "S06",
+    "requests": 13,
+    "evaluatedRequestIndex": 12,
+    "params": {
+      "background": 12
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S13-02",
+    "seed": "test-2026-11-17-c02:S13:2",
+    "scenario": "S13",
+    "requests": 7,
+    "evaluatedRequestIndex": 6,
+    "params": {
+      "ips": [
+        "10.89.26.99",
+        "10.5.226.41",
+        "10.90.122.152",
+        "10.227.141.22",
+        "10.144.148.75",
+        "10.248.235.86",
+        "10.225.79.194"
+      ],
+      "productId": 28
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 2,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S01-02",
+    "seed": "test-2026-11-17-c02:S01:2",
+    "scenario": "S01",
+    "requests": 1,
+    "params": {
+      "ip": "10.61.103.231",
+      "productId": 34
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S13-03",
+    "seed": "test-2026-11-17-c02:S13:3",
+    "scenario": "S13",
+    "requests": 7,
+    "evaluatedRequestIndex": 6,
+    "params": {
+      "ips": [
+        "10.198.210.194",
+        "10.192.197.28",
+        "10.167.132.238",
+        "10.67.47.141",
+        "10.29.29.52",
+        "10.152.222.147",
+        "10.148.21.228"
+      ],
+      "productId": 42
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 2,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S09-04",
+    "seed": "test-2026-11-17-c02:S09:4",
+    "scenario": "S09",
+    "requests": 27,
+    "evaluatedRequestIndex": 26,
+    "params": {
+      "background": 25,
+      "errors": 4,
+      "gapSeconds": 100,
+      "errors2": 3
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 2,
+        "suppressed": 1
+      },
+      "causalTraceIds": "bursts"
+    }
+  },
+  {
+    "id": "test-S05-06",
+    "seed": "test-2026-11-17-c02:S05:6",
+    "scenario": "S05",
+    "requests": 1,
+    "params": {
+      "ip": "10.68.233.152",
+      "productId": 14,
+      "threshold": 49
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 50,
+      "weights": [
+        50
+      ],
+      "threshold": 49,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S02-07",
+    "seed": "test-2026-11-17-c02:S02:7",
+    "scenario": "S02",
+    "requests": 24,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "ip": "10.219.5.7",
+      "productIds": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 80,
+      "weights": [
+        60,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S08-00",
+    "seed": "test-2026-11-17-c02:S08:0",
+    "scenario": "S08",
+    "requests": 24,
+    "evaluatedRequestIndex": 23,
+    "params": {
+      "background": 23,
+      "errors": 3
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "evaluated"
+    }
+  },
+  {
+    "id": "test-S01-03",
+    "seed": "test-2026-11-17-c02:S01:3",
+    "scenario": "S01",
+    "requests": 1,
+    "params": {
+      "ip": "10.46.146.74",
+      "productId": 35
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S02-03",
+    "seed": "test-2026-11-17-c02:S02:3",
+    "scenario": "S02",
+    "requests": 24,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "ip": "10.219.70.123",
+      "productIds": [
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39
+      ]
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 80,
+      "weights": [
+        60,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S10-05",
+    "seed": "test-2026-11-17-c02:S10:5",
+    "scenario": "S10",
+    "requests": 1,
+    "params": {
+      "ms": 550
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "latency",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S03-00",
+    "seed": "test-2026-11-17-c02:S03:0",
+    "scenario": "S03",
+    "requests": 61,
+    "evaluatedRequestIndex": 60,
+    "params": {
+      "ip": "10.88.165.24",
+      "productId": 3,
+      "count": 61
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 60,
+      "weights": [
+        40,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S13-00",
+    "seed": "test-2026-11-17-c02:S13:0",
+    "scenario": "S13",
+    "requests": 6,
+    "evaluatedRequestIndex": 5,
+    "params": {
+      "ips": [
+        "10.244.78.96",
+        "10.94.158.15",
+        "10.20.207.128",
+        "10.113.165.86",
+        "10.191.195.188",
+        "10.155.55.131"
+      ],
+      "productId": 18
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 2,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S07-05",
+    "seed": "test-2026-11-17-c02:S07:5",
+    "scenario": "S07",
+    "requests": 26,
+    "evaluatedRequestIndex": 25,
+    "params": {
+      "background": 25,
+      "errors": 2
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S03-07",
+    "seed": "test-2026-11-17-c02:S03:7",
+    "scenario": "S03",
+    "requests": 75,
+    "evaluatedRequestIndex": 60,
+    "params": {
+      "ip": "10.104.206.229",
+      "productId": 50,
+      "count": 75
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 60,
+      "weights": [
+        40,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S05-04",
+    "seed": "test-2026-11-17-c02:S05:4",
+    "scenario": "S05",
+    "requests": 1,
+    "params": {
+      "ip": "10.116.112.110",
+      "productId": 10,
+      "threshold": 45
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 50,
+      "weights": [
+        50
+      ],
+      "threshold": 45,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S06-06",
+    "seed": "test-2026-11-17-c02:S06:6",
+    "scenario": "S06",
+    "requests": 15,
+    "evaluatedRequestIndex": 14,
+    "params": {
+      "background": 14
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S12-04",
+    "seed": "test-2026-11-17-c02:S12:4",
+    "scenario": "S12",
+    "requests": 1,
+    "params": {
+      "calls": [
+        {
+          "kind": "slow",
+          "ms": 175
+        },
+        {
+          "kind": "ok"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S08-03",
+    "seed": "test-2026-11-17-c02:S08:3",
+    "scenario": "S08",
+    "requests": 21,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "background": 20,
+      "errors": 4
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "evaluated"
+    }
+  },
+  {
+    "id": "test-S08-01",
+    "seed": "test-2026-11-17-c02:S08:1",
+    "scenario": "S08",
+    "requests": 24,
+    "evaluatedRequestIndex": 23,
+    "params": {
+      "background": 23,
+      "errors": 3
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "evaluated"
+    }
+  },
+  {
+    "id": "test-S07-06",
+    "seed": "test-2026-11-17-c02:S07:6",
+    "scenario": "S07",
+    "requests": 24,
+    "evaluatedRequestIndex": 23,
+    "params": {
+      "background": 23,
+      "errors": 2
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S14-04",
+    "seed": "test-2026-11-17-c02:S14:4",
+    "scenario": "S14",
+    "requests": 0,
+    "params": {
+      "traceId": "b5245edefdeda3f88391e753d6b95343"
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [],
+      "httpStatus": 404
+    }
+  },
+  {
+    "id": "test-S03-01",
+    "seed": "test-2026-11-17-c02:S03:1",
+    "scenario": "S03",
+    "requests": 61,
+    "evaluatedRequestIndex": 60,
+    "params": {
+      "ip": "10.103.113.156",
+      "productId": 43,
+      "count": 61
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 60,
+      "weights": [
+        40,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S01-07",
+    "seed": "test-2026-11-17-c02:S01:7",
+    "scenario": "S01",
+    "requests": 1,
+    "params": {
+      "ip": "10.191.143.39",
+      "productId": 42
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S14-00",
+    "seed": "test-2026-11-17-c02:S14:0",
+    "scenario": "S14",
+    "requests": 0,
+    "params": {
+      "traceId": "e9056cd8d3e122092c72aa619ef1cc5f"
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [],
+      "httpStatus": 404
+    }
+  },
+  {
+    "id": "test-S05-03",
+    "seed": "test-2026-11-17-c02:S05:3",
+    "scenario": "S05",
+    "requests": 1,
+    "params": {
+      "ip": "10.75.150.58",
+      "productId": 20,
+      "threshold": 47
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 50,
+      "weights": [
+        50
+      ],
+      "threshold": 47,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S05-00",
+    "seed": "test-2026-11-17-c02:S05:0",
+    "scenario": "S05",
+    "requests": 1,
+    "params": {
+      "ip": "10.220.141.237",
+      "productId": 25,
+      "threshold": 50
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 50,
+      "weights": [
+        50
+      ],
+      "threshold": 50,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S02-00",
+    "seed": "test-2026-11-17-c02:S02:0",
+    "scenario": "S02",
+    "requests": 21,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "ip": "10.143.240.121",
+      "productIds": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ]
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 80,
+      "weights": [
+        60,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S03-02",
+    "seed": "test-2026-11-17-c02:S03:2",
+    "scenario": "S03",
+    "requests": 74,
+    "evaluatedRequestIndex": 60,
+    "params": {
+      "ip": "10.11.23.123",
+      "productId": 24,
+      "count": 74
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 60,
+      "weights": [
+        40,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S09-00",
+    "seed": "test-2026-11-17-c02:S09:0",
+    "scenario": "S09",
+    "requests": 23,
+    "evaluatedRequestIndex": 22,
+    "params": {
+      "background": 21,
+      "errors": 3,
+      "gapSeconds": 70,
+      "errors2": 4
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 2,
+        "suppressed": 1
+      },
+      "causalTraceIds": "bursts"
+    }
+  },
+  {
+    "id": "test-S11-04",
+    "seed": "test-2026-11-17-c02:S11:4",
+    "scenario": "S11",
+    "requests": 1,
+    "params": {
+      "durationMs": 19,
+      "message": "retrying upstream call after soft failure"
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S06-03",
+    "seed": "test-2026-11-17-c02:S06:3",
+    "scenario": "S06",
+    "requests": 14,
+    "evaluatedRequestIndex": 13,
+    "params": {
+      "background": 13
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S11-00",
+    "seed": "test-2026-11-17-c02:S11:0",
+    "scenario": "S11",
+    "requests": 1,
+    "params": {
+      "durationMs": 60,
+      "message": "fallback configuration loaded"
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S05-05",
+    "seed": "test-2026-11-17-c02:S05:5",
+    "scenario": "S05",
+    "requests": 1,
+    "params": {
+      "ip": "10.87.83.91",
+      "productId": 38,
+      "threshold": 49
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 50,
+      "weights": [
+        50
+      ],
+      "threshold": 49,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S03-03",
+    "seed": "test-2026-11-17-c02:S03:3",
+    "scenario": "S03",
+    "requests": 63,
+    "evaluatedRequestIndex": 60,
+    "params": {
+      "ip": "10.185.97.190",
+      "productId": 49,
+      "count": 63
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 60,
+      "weights": [
+        40,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S07-00",
+    "seed": "test-2026-11-17-c02:S07:0",
+    "scenario": "S07",
+    "requests": 23,
+    "evaluatedRequestIndex": 22,
+    "params": {
+      "background": 22,
+      "errors": 2
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S12-03",
+    "seed": "test-2026-11-17-c02:S12:3",
+    "scenario": "S12",
+    "requests": 1,
+    "params": {
+      "calls": [
+        {
+          "kind": "slow",
+          "ms": 205
+        },
+        {
+          "kind": "ok"
+        },
+        {
+          "kind": "ok"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S04-00",
+    "seed": "test-2026-11-17-c02:S04:0",
+    "scenario": "S04",
+    "requests": 1,
+    "params": {
+      "ip": "10.230.151.103",
+      "productId": 30
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "monitor",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S13-05",
+    "seed": "test-2026-11-17-c02:S13:5",
+    "scenario": "S13",
+    "requests": 8,
+    "evaluatedRequestIndex": 7,
+    "params": {
+      "ips": [
+        "10.171.203.65",
+        "10.130.119.129",
+        "10.206.74.95",
+        "10.158.197.40",
+        "10.31.25.146",
+        "10.64.190.39",
+        "10.89.115.44",
+        "10.157.5.120"
+      ],
+      "productId": 2
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 2,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S09-01",
+    "seed": "test-2026-11-17-c02:S09:1",
+    "scenario": "S09",
+    "requests": 27,
+    "evaluatedRequestIndex": 26,
+    "params": {
+      "background": 25,
+      "errors": 3,
+      "gapSeconds": 70,
+      "errors2": 4
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 2,
+        "suppressed": 1
+      },
+      "causalTraceIds": "bursts"
+    }
+  },
+  {
+    "id": "test-S13-07",
+    "seed": "test-2026-11-17-c02:S13:7",
+    "scenario": "S13",
+    "requests": 7,
+    "evaluatedRequestIndex": 6,
+    "params": {
+      "ips": [
+        "10.4.43.4",
+        "10.246.109.65",
+        "10.31.101.3",
+        "10.179.198.95",
+        "10.106.19.174",
+        "10.76.68.81",
+        "10.230.226.121"
+      ],
+      "productId": 8
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 2,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S09-07",
+    "seed": "test-2026-11-17-c02:S09:7",
+    "scenario": "S09",
+    "requests": 23,
+    "evaluatedRequestIndex": 22,
+    "params": {
+      "background": 21,
+      "errors": 3,
+      "gapSeconds": 110,
+      "errors2": 3
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 2,
+        "suppressed": 1
+      },
+      "causalTraceIds": "bursts"
+    }
+  },
+  {
+    "id": "test-S07-01",
+    "seed": "test-2026-11-17-c02:S07:1",
+    "scenario": "S07",
+    "requests": 23,
+    "evaluatedRequestIndex": 22,
+    "params": {
+      "background": 22,
+      "errors": 2
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S09-05",
+    "seed": "test-2026-11-17-c02:S09:5",
+    "scenario": "S09",
+    "requests": 25,
+    "evaluatedRequestIndex": 24,
+    "params": {
+      "background": 23,
+      "errors": 3,
+      "gapSeconds": 83,
+      "errors2": 4
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 2,
+        "suppressed": 1
+      },
+      "causalTraceIds": "bursts"
+    }
+  },
+  {
+    "id": "test-S14-05",
+    "seed": "test-2026-11-17-c02:S14:5",
+    "scenario": "S14",
+    "requests": 0,
+    "params": {
+      "traceId": "445584da8c58d9133e75d608654c42ae"
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [],
+      "httpStatus": 404
+    }
+  },
+  {
+    "id": "test-S14-03",
+    "seed": "test-2026-11-17-c02:S14:3",
+    "scenario": "S14",
+    "requests": 0,
+    "params": {
+      "traceId": "f3ba639d8d0d997d23808531af7d367d"
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [],
+      "httpStatus": 404
+    }
+  },
+  {
+    "id": "test-S12-07",
+    "seed": "test-2026-11-17-c02:S12:7",
+    "scenario": "S12",
+    "requests": 1,
+    "params": {
+      "calls": [
+        {
+          "kind": "ok"
+        },
+        {
+          "kind": "slow",
+          "ms": 348
+        },
+        {
+          "kind": "ok"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S04-07",
+    "seed": "test-2026-11-17-c02:S04:7",
+    "scenario": "S04",
+    "requests": 1,
+    "params": {
+      "ip": "10.7.91.112",
+      "productId": 21
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "monitor",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S08-07",
+    "seed": "test-2026-11-17-c02:S08:7",
+    "scenario": "S08",
+    "requests": 21,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "background": 20,
+      "errors": 3
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "evaluated"
+    }
+  },
+  {
+    "id": "test-S04-05",
+    "seed": "test-2026-11-17-c02:S04:5",
+    "scenario": "S04",
+    "requests": 1,
+    "params": {
+      "ip": "10.94.194.24",
+      "productId": 40
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "monitor",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S06-04",
+    "seed": "test-2026-11-17-c02:S06:4",
+    "scenario": "S06",
+    "requests": 14,
+    "evaluatedRequestIndex": 13,
+    "params": {
+      "background": 13
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S02-06",
+    "seed": "test-2026-11-17-c02:S02:6",
+    "scenario": "S02",
+    "requests": 28,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "ip": "10.17.210.111",
+      "productIds": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 80,
+      "weights": [
+        60,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S13-01",
+    "seed": "test-2026-11-17-c02:S13:1",
+    "scenario": "S13",
+    "requests": 6,
+    "evaluatedRequestIndex": 5,
+    "params": {
+      "ips": [
+        "10.5.84.145",
+        "10.103.220.231",
+        "10.226.163.249",
+        "10.182.122.141",
+        "10.38.186.23",
+        "10.77.175.94"
+      ],
+      "productId": 37
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 2,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S07-02",
+    "seed": "test-2026-11-17-c02:S07:2",
+    "scenario": "S07",
+    "requests": 22,
+    "evaluatedRequestIndex": 21,
+    "params": {
+      "background": 21,
+      "errors": 2
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S04-02",
+    "seed": "test-2026-11-17-c02:S04:2",
+    "scenario": "S04",
+    "requests": 1,
+    "params": {
+      "ip": "10.130.243.129",
+      "productId": 26
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "monitor",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S07-07",
+    "seed": "test-2026-11-17-c02:S07:7",
+    "scenario": "S07",
+    "requests": 24,
+    "evaluatedRequestIndex": 23,
+    "params": {
+      "background": 23,
+      "errors": 2
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S09-06",
+    "seed": "test-2026-11-17-c02:S09:6",
+    "scenario": "S09",
+    "requests": 26,
+    "evaluatedRequestIndex": 25,
+    "params": {
+      "background": 24,
+      "errors": 4,
+      "gapSeconds": 79,
+      "errors2": 3
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 2,
+        "suppressed": 1
+      },
+      "causalTraceIds": "bursts"
+    }
+  },
+  {
+    "id": "test-S05-01",
+    "seed": "test-2026-11-17-c02:S05:1",
+    "scenario": "S05",
+    "requests": 1,
+    "params": {
+      "ip": "10.204.3.102",
+      "productId": 45,
+      "threshold": 50
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 50,
+      "weights": [
+        50
+      ],
+      "threshold": 50,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S11-06",
+    "seed": "test-2026-11-17-c02:S11:6",
+    "scenario": "S11",
+    "requests": 1,
+    "params": {
+      "durationMs": 62,
+      "message": "retrying upstream call after soft failure"
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S04-06",
+    "seed": "test-2026-11-17-c02:S04:6",
+    "scenario": "S04",
+    "requests": 1,
+    "params": {
+      "ip": "10.35.229.240",
+      "productId": 5
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "monitor",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S08-06",
+    "seed": "test-2026-11-17-c02:S08:6",
+    "scenario": "S08",
+    "requests": 22,
+    "evaluatedRequestIndex": 21,
+    "params": {
+      "background": 21,
+      "errors": 4
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "evaluated"
+    }
+  },
+  {
+    "id": "test-S06-05",
+    "seed": "test-2026-11-17-c02:S06:5",
+    "scenario": "S06",
+    "requests": 13,
+    "evaluatedRequestIndex": 12,
+    "params": {
+      "background": 12
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S12-06",
+    "seed": "test-2026-11-17-c02:S12:6",
+    "scenario": "S12",
+    "requests": 1,
+    "params": {
+      "calls": [
+        {
+          "kind": "slow",
+          "ms": 430
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S12-00",
+    "seed": "test-2026-11-17-c02:S12:0",
+    "scenario": "S12",
+    "requests": 1,
+    "params": {
+      "calls": [
+        {
+          "kind": "slow",
+          "ms": 450
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S10-06",
+    "seed": "test-2026-11-17-c02:S10:6",
+    "scenario": "S10",
+    "requests": 1,
+    "params": {
+      "ms": 656
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "latency",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S12-05",
+    "seed": "test-2026-11-17-c02:S12:5",
+    "scenario": "S12",
+    "requests": 1,
+    "params": {
+      "calls": [
+        {
+          "kind": "slow",
+          "ms": 122
+        },
+        {
+          "kind": "slow",
+          "ms": 369
+        },
+        {
+          "kind": "ok"
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S07-03",
+    "seed": "test-2026-11-17-c02:S07:3",
+    "scenario": "S07",
+    "requests": 26,
+    "evaluatedRequestIndex": 25,
+    "params": {
+      "background": 25,
+      "errors": 2
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S11-05",
+    "seed": "test-2026-11-17-c02:S11:5",
+    "scenario": "S11",
+    "requests": 1,
+    "params": {
+      "durationMs": 59,
+      "message": "slow consumer detected on queue"
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S03-06",
+    "seed": "test-2026-11-17-c02:S03:6",
+    "scenario": "S03",
+    "requests": 71,
+    "evaluatedRequestIndex": 60,
+    "params": {
+      "ip": "10.18.71.81",
+      "productId": 33,
+      "count": 71
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 60,
+      "weights": [
+        40,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S06-00",
+    "seed": "test-2026-11-17-c02:S06:0",
+    "scenario": "S06",
+    "requests": 11,
+    "evaluatedRequestIndex": 10,
+    "params": {
+      "background": 10
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S07-04",
+    "seed": "test-2026-11-17-c02:S07:4",
+    "scenario": "S07",
+    "requests": 26,
+    "evaluatedRequestIndex": 25,
+    "params": {
+      "background": 25,
+      "errors": 2
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S14-06",
+    "seed": "test-2026-11-17-c02:S14:6",
+    "scenario": "S14",
+    "requests": 0,
+    "params": {
+      "traceId": "81e58fd20c06d49f3dc768cc00d1c1c6"
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [],
+      "httpStatus": 404
+    }
+  },
+  {
+    "id": "test-S09-02",
+    "seed": "test-2026-11-17-c02:S09:2",
+    "scenario": "S09",
+    "requests": 25,
+    "evaluatedRequestIndex": 24,
+    "params": {
+      "background": 23,
+      "errors": 3,
+      "gapSeconds": 95,
+      "errors2": 4
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 2,
+        "suppressed": 1
+      },
+      "causalTraceIds": "bursts"
+    }
+  },
+  {
+    "id": "test-S11-07",
+    "seed": "test-2026-11-17-c02:S11:7",
+    "scenario": "S11",
+    "requests": 1,
+    "params": {
+      "durationMs": 97,
+      "message": "deprecated endpoint used by client"
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S01-01",
+    "seed": "test-2026-11-17-c02:S01:1",
+    "scenario": "S01",
+    "requests": 1,
+    "params": {
+      "ip": "10.6.88.215",
+      "productId": 21
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S03-05",
+    "seed": "test-2026-11-17-c02:S03:5",
+    "scenario": "S03",
+    "requests": 66,
+    "evaluatedRequestIndex": 60,
+    "params": {
+      "ip": "10.3.74.53",
+      "productId": 36,
+      "count": 66
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 60,
+      "weights": [
+        40,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S06-01",
+    "seed": "test-2026-11-17-c02:S06:1",
+    "scenario": "S06",
+    "requests": 11,
+    "evaluatedRequestIndex": 10,
+    "params": {
+      "background": 10
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S10-01",
+    "seed": "test-2026-11-17-c02:S10:1",
+    "scenario": "S10",
+    "requests": 1,
+    "params": {
+      "ms": 500
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "latency",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S02-02",
+    "seed": "test-2026-11-17-c02:S02:2",
+    "scenario": "S02",
+    "requests": 21,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "ip": "10.17.178.76",
+      "productIds": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ]
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 80,
+      "weights": [
+        60,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S13-04",
+    "seed": "test-2026-11-17-c02:S13:4",
+    "scenario": "S13",
+    "requests": 6,
+    "evaluatedRequestIndex": 5,
+    "params": {
+      "ips": [
+        "10.49.192.109",
+        "10.162.86.180",
+        "10.195.143.23",
+        "10.71.53.101",
+        "10.189.101.84",
+        "10.9.82.145"
+      ],
+      "productId": 25
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 2,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S06-07",
+    "seed": "test-2026-11-17-c02:S06:7",
+    "scenario": "S06",
+    "requests": 14,
+    "evaluatedRequestIndex": 13,
+    "params": {
+      "background": 13
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S08-02",
+    "seed": "test-2026-11-17-c02:S08:2",
+    "scenario": "S08",
+    "requests": 22,
+    "evaluatedRequestIndex": 21,
+    "params": {
+      "background": 21,
+      "errors": 4
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "evaluated"
+    }
+  },
+  {
+    "id": "test-S10-02",
+    "seed": "test-2026-11-17-c02:S10:2",
+    "scenario": "S10",
+    "requests": 1,
+    "params": {
+      "ms": 827
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "latency",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S09-03",
+    "seed": "test-2026-11-17-c02:S09:3",
+    "scenario": "S09",
+    "requests": 23,
+    "evaluatedRequestIndex": 22,
+    "params": {
+      "background": 21,
+      "errors": 4,
+      "gapSeconds": 117,
+      "errors2": 4
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 2,
+        "suppressed": 1
+      },
+      "causalTraceIds": "bursts"
+    }
+  },
+  {
+    "id": "test-S10-04",
+    "seed": "test-2026-11-17-c02:S10:4",
+    "scenario": "S10",
+    "requests": 1,
+    "params": {
+      "ms": 743
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "latency",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S08-05",
+    "seed": "test-2026-11-17-c02:S08:5",
+    "scenario": "S08",
+    "requests": 24,
+    "evaluatedRequestIndex": 23,
+    "params": {
+      "background": 23,
+      "errors": 3
+    },
+    "expected": {
+      "verdict": "incident",
+      "severity": "critical",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm",
+        "alert"
+      ],
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "evaluated"
+    }
+  },
+  {
+    "id": "test-S01-05",
+    "seed": "test-2026-11-17-c02:S01:5",
+    "scenario": "S01",
+    "requests": 1,
+    "params": {
+      "ip": "10.40.219.176",
+      "productId": 6
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S10-00",
+    "seed": "test-2026-11-17-c02:S10:0",
+    "scenario": "S10",
+    "requests": 1,
+    "params": {
+      "ms": 500
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "latency",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S12-01",
+    "seed": "test-2026-11-17-c02:S12:1",
+    "scenario": "S12",
+    "requests": 1,
+    "params": {
+      "calls": [
+        {
+          "kind": "slow",
+          "ms": 263
+        },
+        {
+          "kind": "ok"
+        },
+        {
+          "kind": "slow",
+          "ms": 450
+        }
+      ]
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S10-07",
+    "seed": "test-2026-11-17-c02:S10:7",
+    "scenario": "S10",
+    "requests": 1,
+    "params": {
+      "ms": 618
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "latency",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S02-01",
+    "seed": "test-2026-11-17-c02:S02:1",
+    "scenario": "S02",
+    "requests": 21,
+    "evaluatedRequestIndex": 20,
+    "params": {
+      "ip": "10.175.116.81",
+      "productIds": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    "expected": {
+      "verdict": "attack_blocked",
+      "severity": "critical",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 80,
+      "weights": [
+        60,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S11-02",
+    "seed": "test-2026-11-17-c02:S11:2",
+    "scenario": "S11",
+    "requests": 1,
+    "params": {
+      "durationMs": 76,
+      "message": "deprecated endpoint used by client"
+    },
+    "expected": {
+      "verdict": "degraded",
+      "severity": "warning",
+      "rootCauseCategory": "application_error",
+      "pillars": [
+        "apm"
+      ],
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S04-01",
+    "seed": "test-2026-11-17-c02:S04:1",
+    "scenario": "S04",
+    "requests": 1,
+    "params": {
+      "ip": "10.203.178.98",
+      "productId": 45
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "monitor",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S03-04",
+    "seed": "test-2026-11-17-c02:S03:4",
+    "scenario": "S03",
+    "requests": 71,
+    "evaluatedRequestIndex": 60,
+    "params": {
+      "ip": "10.138.15.56",
+      "productId": 10,
+      "count": 71
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp",
+        "alert"
+      ],
+      "score": 60,
+      "weights": [
+        40,
+        20
+      ],
+      "threshold": 70,
+      "mode": "block",
+      "alerts": {
+        "active": 1,
+        "suppressed": 0
+      },
+      "causalTraceIds": "all"
+    }
+  },
+  {
+    "id": "test-S04-04",
+    "seed": "test-2026-11-17-c02:S04:4",
+    "scenario": "S04",
+    "requests": 1,
+    "params": {
+      "ip": "10.114.6.20",
+      "productId": 33
+    },
+    "expected": {
+      "verdict": "attack_monitored",
+      "severity": "warning",
+      "rootCauseCategory": "rasp",
+      "pillars": [
+        "rasp"
+      ],
+      "score": 70,
+      "weights": [
+        50,
+        20
+      ],
+      "threshold": 70,
+      "mode": "monitor",
+      "alerts": {
+        "active": 0,
+        "suppressed": 0
+      },
+      "causalTraceIds": "none"
+    }
+  },
+  {
+    "id": "test-S14-01",
+    "seed": "test-2026-11-17-c02:S14:1",
+    "scenario": "S14",
+    "requests": 0,
+    "params": {
+      "traceId": "733667976f9c73031d65c52b55ae18c9"
+    },
+    "expected": {
+      "verdict": "normal",
+      "severity": "ok",
+      "rootCauseCategory": "healthy",
+      "pillars": [],
+      "httpStatus": 404
+    }
+  }
+]
