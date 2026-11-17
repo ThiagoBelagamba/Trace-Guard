@@ -1,0 +1,34 @@
+{
+  "id": "E5-C02",
+  "titulo": "Execução confirmatória pré-registrada do Copiloto Forense (conjunto test, com teto de saída do LLM)",
+  "status": "encerrada: não passou (H3a)",
+  "criterion": "copiloto-v1",
+  "productCommit": "35ce8a3",
+  "llm": {
+    "apiUrl": "http://localhost:11434/v1",
+    "model": "qwen2.5:3b-instruct",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "timeoutMs": 180000,
+    "maxTokens": 1024,
+    "ollamaContextLength": 8192
+  },
+  "seeds": {
+    "dev": "dev-2026-11-12",
+    "test": "test-2026-11-17-c02"
+  },
+  "adversarial": {
+    "repetitions": {
+      "dev": 1,
+      "test": 3
+    },
+    "cleanSample": {
+      "dev": 13,
+      "test": 30
+    }
+  },
+  "perScenario": {
+    "dev": 4,
+    "test": 8
+  },
+  "motivada_por": "E5-C01"
+}

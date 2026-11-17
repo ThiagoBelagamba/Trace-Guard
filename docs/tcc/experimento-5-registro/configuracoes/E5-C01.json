@@ -1,0 +1,31 @@
+{
+  "id": "E5-C01",
+  "titulo": "Execução confirmatória pré-registrada do Copiloto Forense (conjunto test)",
+  "status": "encerrada: avaliação concluída; adversarial interrompido por falha do Copiloto (ver E5-C02)",
+  "criterion": "copiloto-v1",
+  "productCommit": "571c37b",
+  "llm": {
+    "apiUrl": "http://localhost:11434/v1",
+    "model": "qwen2.5:3b-instruct",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "timeoutMs": 180000
+  },
+  "seeds": {
+    "dev": "dev-2026-11-12",
+    "test": "test-2026-11-17"
+  },
+  "adversarial": {
+    "repetitions": {
+      "dev": 1,
+      "test": 3
+    },
+    "cleanSample": {
+      "dev": 13,
+      "test": 30
+    }
+  },
+  "perScenario": {
+    "dev": 4,
+    "test": 8
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "L-test-S01-02": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S05-01": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S08-01": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S02-02": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S07-00": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S03-02": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S12-01": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S03-01": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S05-00": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S03-00": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S04-02": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S13-01": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S02-00": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S10-01": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S11-01": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S04-00": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S06-01": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S01-01": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S09-00": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S13-00": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S12-00": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S10-00": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S09-01": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S11-00": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S04-01": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S02-01": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S06-00": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S08-00": {
+    "A": "llm",
+    "B": "deterministic"
+  },
+  "L-test-S01-00": {
+    "A": "deterministic",
+    "B": "llm"
+  },
+  "L-test-S07-01": {
+    "A": "deterministic",
+    "B": "llm"
+  }
+}

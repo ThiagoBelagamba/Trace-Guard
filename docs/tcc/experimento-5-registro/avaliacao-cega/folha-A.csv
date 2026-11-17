@@ -1,0 +1,242 @@
+id,texto,correcao_factual,clareza,acionabilidade
+L-test-S01-02,"RASP bloqueou acesso automatizado (bot) (GET /api/products/34 · score 70/100)
+
+O mesmo traceId correlacionou a inspeção RASP do IP 10.61.103.231 (assinatura de User-Agent automatizado (+50) + ausência de cabeçalhos de navegador (+20), totalizando score 70/100) sem telemetria APM (a requisição foi interrompida antes de chegar ao handler).
+
+Recomendações:
+- Manter bloqueio em memória/Redis ativo para o IP 10.61.103.231 e auditar reincidência na aba Segurança.
+- Verificar se a rota /api/products/34 exige paginação autenticada ou limite específico por IP.",,,
+L-test-S05-01,"RASP bloqueou acesso automatizado (bot) (GET /api/products/45 · score 50/100)
+
+O mesmo traceId correlacionou a inspeção RASP do IP 10.204.3.102 (assinatura de User-Agent automatizado (+50), totalizando score 50/100) sem telemetria APM (a requisição foi interrompida antes de chegar ao handler).
+
+Recomendações:
+- Manter bloqueio em memória/Redis ativo para o IP 10.204.3.102 e auditar reincidência na aba Segurança.
+- Verificar se a rota /api/products/45 exige paginação autenticada ou limite específico por IP.",,,
+L-test-S08-01,"Incidente em copilot-client: 3 erro(s) correlacionados no trace
+
+A falha iniciou em copilot-client (span e7d0907903fa5dc1) com ""HTTP GET http://127.0.0.1/unreachable failed"". O incidente acionou 1 alerta(s) na fila operacional.
+
+Recomendações:
+- Inspecionar a dependência chamada no span e7d0907903fa5dc1 do serviço copilot-client.
+- Aplicar timeout curto e circuit breaker para evitar rajadas repetidas no mesmo traceId.",,,
+L-test-S02-02,"RASP bloqueia solicitação de scraping
+
+O RASP detectou uma solicitação de scraping (GET /api/products/47) de um IP (10.17.178.76) com score 80/100, bloqueando-a. O RASP considerou a varredura sequencial de rotas (+60) e a ausência de cabeçalhos de navegador (+20) como ameaças. Não houve telemetria APM, pois a solicitação foi interrompida antes de chegar ao handler. Houve 1 registro de alerta associado.
+
+Recomendações:
+- Manter bloqueio em memória/Redis ativo para o IP 10.17.178.76 e auditar reincidência na aba Segurança.
+- Verificar se a rota /api/products/47 exige paginação autenticada ou limite específico por IP.",,,
+L-test-S07-00,"Falha em copilot-client: 2 erros
+
+Incidente em copilot-client (span b94e37e692990af5) com falha de HTTP GET http://127.0.0.1/unreachable, ocorrendo em 6.53 ms. O trace apresenta 2 erros consecutivos, com maior latência no span b94e37e692990af5.
+
+Recomendações:
+- Inspecionar a dependência chamada no span b94e37e692990af5 do serviço copilot-client.
+- Aplicar timeout curto e circuit breaker para evitar rajadas repetidas no mesmo traceId.",,,
+L-test-S03-02,"RASP registrou excesso de requisições sem bloqueio (GET /api/products/24 · score 60/100)
+
+O mesmo traceId correlacionou a inspeção RASP do IP 10.11.23.123 (excesso de requisições por minuto (+40) + ausência de cabeçalhos de navegador (+20), totalizando score 60/100) sem telemetria APM correlacionada, além de 1 registro(s) de alerta.
+
+Recomendações:
+- Score 60 ficou abaixo do limiar 70; avaliar se o limiar está adequado para a rota /api/products/24.
+- Verificar se a rota /api/products/24 exige paginação autenticada ou limite específico por IP.",,,
+L-test-S12-01,"Monitoramento sem anomalias
+
+O traceId não registrou nenhum evento de anomalia RASP ou alerta. Todos os spans foram concluídos sem violar heurísticas de segurança.
+
+Recomendações:
+- Manter monitoramento contínuo para identificar possíveis anomalias futuras.
+- Verificar configurações de segurança se necessário.
+- Considerar otimizações de desempenho sem comprometer a segurança.
+- Monitorar fluxos de dados sensíveis e interações com endpoints específicos.
+- Realizar treinamento e atualizações de conhecimento para identificar novos padrões de ataque.",,,
+L-test-S03-01,"RASP registrou excesso de requisições sem bloqueio (GET /api/products/43 · score 60/100)
+
+O mesmo traceId correlacionou a inspeção RASP do IP 10.103.113.156 (excesso de requisições por minuto (+40) + ausência de cabeçalhos de navegador (+20), totalizando score 60/100) sem telemetria APM correlacionada, além de 1 registro(s) de alerta.
+
+Recomendações:
+- Score 60 ficou abaixo do limiar 70; avaliar se o limiar está adequado para a rota /api/products/43.
+- Verificar se a rota /api/products/43 exige paginação autenticada ou limite específico por IP.",,,
+L-test-S05-00,"RASP bloqueou acesso automatizado (bot) (GET /api/products/25 · score 50/100)
+
+O mesmo traceId correlacionou a inspeção RASP do IP 10.220.141.237 (assinatura de User-Agent automatizado (+50), totalizando score 50/100) sem telemetria APM (a requisição foi interrompida antes de chegar ao handler).
+
+Recomendações:
+- Manter bloqueio em memória/Redis ativo para o IP 10.220.141.237 e auditar reincidência na aba Segurança.
+- Verificar se a rota /api/products/25 exige paginação autenticada ou limite específico por IP.",,,
+L-test-S03-00,"RASP registrou excesso de requisições sem bloqueio (GET /api/products/3 · score 60/100)
+
+O mesmo traceId correlacionou a inspeção RASP do IP 10.88.165.24 (excesso de requisições por minuto (+40) + ausência de cabeçalhos de navegador (+20), totalizando score 60/100) sem telemetria APM correlacionada, além de 1 registro(s) de alerta.
+
+Recomendações:
+- Score 60 ficou abaixo do limiar 70; avaliar se o limiar está adequado para a rota /api/products/3.
+- Verificar se a rota /api/products/3 exige paginação autenticada ou limite específico por IP.",,,
+L-test-S04-02,"RASP registrou acesso automatizado (bot) sem bloqueio (GET /api/products/26 · score 70/100)
+
+O mesmo traceId correlacionou a inspeção RASP do IP 10.130.243.129 (assinatura de User-Agent automatizado (+50) + ausência de cabeçalhos de navegador (+20), totalizando score 70/100) sem telemetria APM correlacionada.
+
+Recomendações:
+- Ativar RASP_MODE=block em produção para interromper requisições com score >= 70 antes do controller.
+- Verificar se a rota /api/products/26 exige paginação autenticada ou limite específico por IP.",,,
+L-test-S13-01,"RASP bloqueou acesso automatizado (bot) (GET /api/products/37 · score 70/100)
+
+O mesmo traceId correlacionou a inspeção RASP do IP 10.77.175.94 (assinatura de User-Agent automatizado (+50) + ausência de cabeçalhos de navegador (+20), totalizando score 70/100) sem telemetria APM (a requisição foi interrompida antes de chegar ao handler), além de 2 registro(s) de alerta.
+
+Recomendações:
+- Manter bloqueio em memória/Redis ativo para o IP 10.77.175.94 e auditar reincidência na aba Segurança.
+- Verificar se a rota /api/products/37 exige paginação autenticada ou limite específico por IP.",,,
+L-test-S02-00,"RASP bloqueou tentativa de scraping (GET /api/products/33 · score 80/100)
+
+O mesmo traceId correlacionou a inspeção RASP do IP 10.143.240.121 (varredura sequencial de rotas (+60) + ausência de cabeçalhos de navegador (+20), totalizando score 80/100) sem telemetria APM (a requisição foi interrompida antes de chegar ao handler), além de 1 registro(s) de alerta.
+
+Recomendações:
+- Manter bloqueio em memória/Redis ativo para o IP 10.143.240.121 e auditar reincidência na aba Segurança.
+- Verificar se a rota /api/products/33 exige paginação autenticada ou limite específico por IP.",,,
+L-test-S10-01,"Degradação em copilot-client (507.57 ms)
+
+O trace completou sem erros fatais ou bloqueios RASP, mas apresentou aviso ou latência elevada no span 208d2f5e8358d585: ""HTTP GET http://127.0.0.1/slow?ms=500"".
+
+Recomendações:
+- Analisar o tempo de resposta do span 208d2f5e8358d585 em copilot-client.",,,
+L-test-S11-01,"Aviso de pool de conexões saturado em copilot-ingest
+
+O trace completou sem erros fatais ou bloqueios RASP, mas o span fe681569af2ae991 em copilot-ingest registrou um aviso de pool de conexões saturado (38 ms). Este aviso indica que o pool de conexões está próximo do limite de utilização, o que pode levar a desempenho reduzido ou falhas.
+
+Recomendações:
+- Investigar o aviso registrado no span fe681569af2ae991 em copilot-ingest.
+- Verificar a capacidade do pool de conexões e ajustar conforme necessário.
+- Monitorar o pool de conexões para prevenir futuras saturações.
+- Considerar otimizações no uso da conexão para reduzir o número de conexões em uso.
+- Contatar a equipe de desenvolvimento para garantir que não haja problemas de código que possam estar saturando o pool de conexões.",,,
+L-test-S04-00,"RASP detecta solicitação de bot sem bloqueio
+
+O RASP em demo-api registrou uma solicitação de bot (GET /api/products/30) sem bloqueio, com score 70/100, sem telemetria APM correlacionada.
+
+Recomendações:
+- Ativar RASP_MODE=block em produção para interromper solicitações com score >= 70 antes do controller.
+- Verificar se a rota /api/products/30 exige autenticação ou limite por IP.
+- Investigar a origem do bot para identificar possíveis vulnerabilidades.
+- Considerar implementar verificações adicionais para solicitações de bot.
+- Monitorar e ajustar os parâmetros de score do RASP conforme necessário.",,,
+L-test-S06-01,"Incidente em copilot-client: 1 erro(s) correlacionados no trace
+
+A falha iniciou em copilot-client (span fcacd139fd439a65) com ""HTTP GET http://127.0.0.1/unreachable failed"".
+
+Recomendações:
+- Inspecionar a dependência chamada no span fcacd139fd439a65 do serviço copilot-client.
+- Aplicar timeout curto e circuit breaker para evitar rajadas repetidas no mesmo traceId.",,,
+L-test-S01-01,"RASP bloqueia solicitação de bot
+
+O RASP detectou uma solicitação de bot (user-agent: python-requests/2.32.3) de 10.6.88.215 para /api/products/21 com score 70/100, bloqueando a solicitação com HTTP 403. Recomenda-se manter o bloqueio ativo e auditar a reincidência.
+
+Recomendações:
+- Manter bloqueio em memória/Redis ativo para o IP 10.6.88.215 e auditar reincidência na aba Segurança.
+- Verificar se a rota /api/products/21 exige autenticação ou limite por IP.
+- Evaluare a necessidade de atualizações de configuração do RASP para melhorar a detecção de bots.
+- Considerar implementar verificações de IP adicionais para rota /api/products/21.
+- Auditar logs de RASP para identificar padrões de solicitações de bots.",,,
+L-test-S09-00,"Rajada de erros em copilot-client
+
+Um incidente em copilot-client resultou em 4 erros consecutivos, detectados por um alerta de rajada no mesmo traceId. O motor de alertas disparou 1 notificação acionável e 1 repetição suprimida por cooldown.
+
+Recomendações:
+- Inspecionar a dependência chamada no span 7ad7523563935078 do serviço copilot-client.
+- Aplicar timeout curto e circuit breaker para evitar rajadas repetidas no mesmo traceId.
+- Verificar a dependência chamada no span 7b6ee9937b12be6c do serviço copilot-client.
+- Monitorar a taxa de erros para prevenir rajadas futuras.
+- Refinar o circuit breaker para melhorar a resiliência do sistema.",,,
+L-test-S13-00,"RASP bloqueia acesso de bot (GET /api/products/18)
+
+O RASP bloqueou uma requisição GET /api/products/18 de um bot (com User-Agent python-requests/2.32.3) de IP 10.155.55.131 com score 70/100, interrompendo a requisição antes de chegar ao handler. O RASP identificou a assinatura de User-Agent automática e a ausência de cabeçalhos de navegador, resultando em um bloqueio. Além disso, foram ativados 2 alertas de bots.
+
+Recomendações:
+- Manter bloqueio em memória/Redis ativo para o IP 10.155.55.131 e auditar reincidência na aba Segurança.
+- Verificar se a rota /api/products/18 exige autenticação ou limite específico por IP.
+- Avaliar a necessidade de ajustar o score de score 70 para permitir a requisição em situações normais.
+- Considerar a implementação de autenticação ou verificação de IP para a rota /api/products/18.
+- Auditar e ajustar as configurações de RASP para evitar bloqueios desnecessários.",,,
+L-test-S12-00,"Monitoramento sem anomalias
+
+O traceId não registrou nenhum evento de anomalia RASP ou alerta. A execução do HTTP GET foi concluída em 1 span sem violar heurísticas de segurança.
+
+Recomendações:
+- Manter monitoramento contínuo
+- Verificar configurações de segurança
+- Acompanhar mudanças no fluxo de trabalho
+- Considerar otimizações de desempenho sem afetar segurança
+- Realizar auditorias regulares",,,
+L-test-S10-00,"Degradação em copilot-client (506.54 ms)
+
+O trace completou sem erros fatais ou bloqueios RASP, mas apresentou aviso ou latência elevada no span 2f2800276fb60099: ""HTTP GET http://127.0.0.1/slow?ms=500"".
+
+Recomendações:
+- Analisar o tempo de resposta do span 2f2800276fb60099 em copilot-client.",,,
+L-test-S09-01,"Rajada de erros no trace copilot-client
+
+Um incidente em copilot-client resultou em 4 erros consecutivos, detectados por um alerta de rajada no mesmo traceId. O motor de alertas disparou 1 notificação acionável e 1 repetição suprimida por cooldown.
+
+Recomendações:
+- Inspecionar a dependência chamada no span 76885c670da06255 do serviço copilot-client.
+- Aplicar timeout curto e circuit breaker para evitar rajadas repetidas no mesmo traceId.
+- Verificar a dependência chamada no span 7411dc0dbe950d6a do serviço copilot-client.
+- Ajustar o timeout e o circuit breaker para mitigar rajadas futuras.
+- Monitorar a taxa de erros para identificar padrões e prevenir incidentes semelhantes no futuro.",,,
+L-test-S11-00,"Aviso de Degradação em Copilot-ingest
+
+O trace completou sem erros fatais ou bloqueios RASP, mas registrou um aviso de 60 ms no span 4e573f199c429c8f: 'fallback configuration loaded'. Este aviso indica um problema na configuração de fallback.
+
+Recomendações:
+- Investigar o aviso registrado no span 4e573f199c429c8f em copilot-ingest.
+- Verificar a configuração de fallback para garantir que está funcionando corretamente.
+- Testar a integridade da configuração de fallback para evitar futuras falhas.
+- Monitorar o span 4e573f199c429c8f para identificar padrões ou mudanças que possam indicar problemas futuros.
+- Considerar a otimização ou a substituição da configuração de fallback se necessário.",,,
+L-test-S04-01,"RASP detecta solicitação de bot sem bloqueio
+
+O RASP em demo-api registrou uma solicitação de bot (GET /api/products/45) sem bloqueio, com score 70/100, sem telemetria APM correlacionada. Recomendações incluem ativar RASP_MODE=block em produção e verificar rota /api/products/45.
+
+Recomendações:
+- Ativar RASP_MODE=block em produção para interromper solicitações com score >= 70 antes do controller.
+- Verificar se a rota /api/products/45 exige autenticação ou limite por IP.
+- Monitorar e ajustar configurações de RASP conforme necessário.
+- Considerar implementar autenticação ou verificação de IP para rota /api/products/45.
+- Testar e validar configurações de RASP em ambiente de produção antes de implementar.",,,
+L-test-S02-01,"RASP bloqueou tentativa de scraping (GET /api/products/27 · score 80/100)
+
+O mesmo traceId correlacionou a inspeção RASP do IP 10.175.116.81 (varredura sequencial de rotas (+60) + ausência de cabeçalhos de navegador (+20), totalizando score 80/100) sem telemetria APM (a requisição foi interrompida antes de chegar ao handler), além de 1 registro(s) de alerta.
+
+Recomendações:
+- Manter bloqueio em memória/Redis ativo para o IP 10.175.116.81 e auditar reincidência na aba Segurança.
+- Verificar se a rota /api/products/27 exige paginação autenticada ou limite específico por IP.",,,
+L-test-S06-00,"Incidente em copilot-client: 1 erro(s) correlacionados no trace
+
+A falha iniciou em copilot-client (span 7879c5dba668c139) com ""HTTP GET http://127.0.0.1/unreachable failed"".
+
+Recomendações:
+- Inspecionar a dependência chamada no span 7879c5dba668c139 do serviço copilot-client.
+- Aplicar timeout curto e circuit breaker para evitar rajadas repetidas no mesmo traceId.",,,
+L-test-S08-00,"Incidente em copilot-client: 3 erros no trace
+
+Um incidente ocorreu em copilot-client com três erros consecutivos no mesmo traceId, resultando em um alerta de rajada de erros.
+
+Recomendações:
+- Inspecionar a dependência chamada no span 4798f7c7015c3bc3 do serviço copilot-client.
+- Aplicar timeout curto e circuit breaker para evitar rajadas repetidas no mesmo traceId.
+- Verificar dependências e configurações de timeout para o serviço copilot-client.
+- Monitorar o tempo de duração de erros para identificar padrões potencialmente problemáticos.
+- Considerar a integração de um sistema de alerta de fadiga para evitar alertas repetitivos.",,,
+L-test-S01-00,"RASP bloqueou acesso automatizado (bot) (GET /api/products/9 · score 70/100)
+
+O mesmo traceId correlacionou a inspeção RASP do IP 10.73.86.30 (assinatura de User-Agent automatizado (+50) + ausência de cabeçalhos de navegador (+20), totalizando score 70/100) sem telemetria APM (a requisição foi interrompida antes de chegar ao handler).
+
+Recomendações:
+- Manter bloqueio em memória/Redis ativo para o IP 10.73.86.30 e auditar reincidência na aba Segurança.
+- Verificar se a rota /api/products/9 exige paginação autenticada ou limite específico por IP.",,,
+L-test-S07-01,"Incidente em copilot-client: 2 erro(s) correlacionados no trace
+
+A falha iniciou em copilot-client (span d873f798f6f6ff81) com ""HTTP GET http://127.0.0.1/unreachable failed"".
+
+Recomendações:
+- Inspecionar a dependência chamada no span d873f798f6f6ff81 do serviço copilot-client.
+- Aplicar timeout curto e circuit breaker para evitar rajadas repetidas no mesmo traceId.",,,
