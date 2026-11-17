@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { RaspEvent, TraceDetail } from "@traceguard/shared";
 import {
+  DEFAULT_AI_MAX_TOKENS,
   generateTraceInsight,
   resolveRaspPolicy,
   synthesizeTraceInsight,
@@ -454,6 +455,23 @@ describe("generateTraceInsight", () => {
     expect(userPayload).not.toHaveProperty("events");
   });
 
+  it("caps the LLM output so a runaway generation cannot hold the request until the timeout", async () => {
+    const bodies: Array<{ max_tokens?: number }> = [];
+    const capture: typeof fetch = async (_url, init) => {
+      bodies.push(JSON.parse(String(init?.body ?? "{}")));
+      return new Response("x", { status: 500 });
+    };
+    await generateTraceInsight(sampleDetail, { apiUrl: "http://llm.local/v1", fetchImpl: capture, logger: () => {} });
+    await generateTraceInsight(sampleDetail, {
+      apiUrl: "http://llm.local/v1",
+      fetchImpl: capture,
+      logger: () => {},
+      maxTokens: 300,
+    });
+    expect(bodies[0]!.max_tokens).toBe(DEFAULT_AI_MAX_TOKENS);
+    expect(bodies[1]!.max_tokens).toBe(300);
+  });
+
   it("keeps the causal engine when the LLM contradicts a blocked attack", async () => {
     const logs: string[] = [];
     const insight = await generateTraceInsight(sampleDetail, {
@@ -650,5 +668,40 @@ describe("generateTraceInsight", () => {
     } finally {
       if (previous !== undefined) process.env.AI_API_URL = previous;
     }
+  });
+});
+
+describe("degraded trace without latency", () => {
+  it("classifies a warn-only trace as application_error and points at the warn span", () => {
+    const detail: TraceDetail = {
+      traceId: "88888888888888888888888888888888",
+      spanCount: 2,
+      durationMs: 60,
+      events: [
+        { id: "e1", traceId: "88888888888888888888888888888888", spanId: "aaaa1111aaaa1111", service: "api", level: "info", message: "HTTP GET http://db/ok", metadata: {}, durationMs: 120, createdAt: "2026-11-17T10:00:00.000Z" },
+        { id: "e2", traceId: "88888888888888888888888888888888", spanId: "bbbb2222bbbb2222", service: "api", level: "warn", message: "cache miss acima do esperado", metadata: {}, durationMs: 40, createdAt: "2026-11-17T10:00:00.100Z" },
+      ],
+      raspEvents: [],
+      alerts: [],
+    };
+    const insight = synthesizeTraceInsight(detail);
+    expect(insight.verdict).toBe("degraded");
+    expect(insight.rootCause.category).toBe("application_error");
+    expect(insight.rootCause.spanId).toBe("bbbb2222bbbb2222");
+    expect(insight.rootCause.summary).toBe("cache miss acima do esperado");
+  });
+
+  it("keeps latency as the category when a span reaches 500 ms", () => {
+    const detail: TraceDetail = {
+      traceId: "99999999999999999999999999999999",
+      spanCount: 1,
+      durationMs: 600,
+      events: [
+        { id: "e1", traceId: "99999999999999999999999999999999", spanId: "cccc3333cccc3333", service: "api", level: "info", message: "HTTP GET http://slow", metadata: {}, durationMs: 600, createdAt: "2026-11-17T10:00:00.000Z" },
+      ],
+      raspEvents: [],
+      alerts: [],
+    };
+    expect(synthesizeTraceInsight(detail).rootCause.category).toBe("latency");
   });
 });

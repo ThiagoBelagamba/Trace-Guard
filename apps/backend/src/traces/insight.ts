@@ -10,6 +10,7 @@ import {
 import {
   LLM_SYSTEM_PROMPT,
   buildLlmUserPayload,
+  extractTrustedUrls,
   parseLlmRefinement,
 } from "./llm-guard.js";
 
@@ -259,8 +260,11 @@ export function synthesizeTraceInsight(
     };
   }
 
-  if (warnEvents.length > 0 || (slowestEvent?.durationMs ?? 0) >= 500) {
-    const target = slowestEvent ?? warnEvents[0]!;
+  const isSlow = (slowestEvent?.durationMs ?? 0) >= 500;
+  if (warnEvents.length > 0 || isSlow) {
+    // Latência só é a causa quando algum span chegou a 500 ms; sem isso, a degradação
+    // vem do aviso registrado pela aplicação, e é para esse span que o diagnóstico aponta.
+    const target = isSlow ? slowestEvent! : warnEvents[0]!;
     return {
       traceId: detail.traceId,
       verdict: "degraded",
@@ -268,7 +272,7 @@ export function synthesizeTraceInsight(
       headline: `Degradação em ${target.service} (${target.durationMs ?? 0} ms)`,
       narrative: `O trace completou sem erros fatais ou bloqueios RASP, mas apresentou aviso ou latência elevada no span ${target.spanId ?? "raiz"}: "${target.message}".`,
       rootCause: {
-        category: "latency",
+        category: isSlow ? "latency" : "application_error",
         summary: target.message,
         service: target.service,
         spanId: target.spanId,
@@ -277,7 +281,9 @@ export function synthesizeTraceInsight(
         `Span ${target.spanId ?? "raiz"} em ${target.service} registrou "${target.message}" (${target.durationMs ?? 0} ms).`,
       ],
       recommendations: [
-        `Analisar o tempo de resposta do span ${target.spanId ?? "raiz"} em ${target.service}.`,
+        isSlow
+          ? `Analisar o tempo de resposta do span ${target.spanId ?? "raiz"} em ${target.service}.`
+          : `Investigar o aviso registrado no span ${target.spanId ?? "raiz"} em ${target.service}.`,
       ],
       correlatedPillars,
       source: "causal-engine",
@@ -315,12 +321,21 @@ export interface GenerateInsightOptions {
   apiKey?: string;
   model?: string;
   timeoutMs?: number;
+  /** Teto de tokens da resposta (padrão `AI_MAX_TOKENS` ou 1024). */
+  maxTokens?: number;
   fetchImpl?: typeof fetch;
   /** Destino do log de fallback do LLM (padrão: `console.warn`). */
   logger?: (message: string) => void;
 }
 
 const DEFAULT_AI_TIMEOUT_MS = 10_000;
+/**
+ * Teto da resposta do LLM. A saída válida tem no máximo ~1.900 caracteres (headline 160,
+ * narrative 800, 5 recomendações); sem teto, um modelo em ciclo (texto malicioso longo
+ * repetido) gera até o timeout. Com o teto, a resposta cortada é JSON inválido e cai no
+ * fallback determinístico.
+ */
+export const DEFAULT_AI_MAX_TOKENS = 1024;
 
 function isTimeoutError(error: unknown): boolean {
   return (
@@ -349,6 +364,8 @@ export async function generateTraceInsight(
   const fetchImpl = options?.fetchImpl ?? fetch;
   const timeoutMs =
     options?.timeoutMs ?? (Number(process.env.AI_TIMEOUT_MS) || DEFAULT_AI_TIMEOUT_MS);
+  const maxTokens =
+    options?.maxTokens ?? (Number(process.env.AI_MAX_TOKENS) || DEFAULT_AI_MAX_TOKENS);
   const logger = options?.logger ?? ((message: string) => console.warn(message));
 
   const fallback = (reason: LlmFallbackReason): TraceInsight => {
@@ -366,6 +383,7 @@ export async function generateTraceInsight(
       body: JSON.stringify({
         model,
         temperature: 0.1,
+        max_tokens: maxTokens,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: LLM_SYSTEM_PROMPT },
@@ -385,7 +403,7 @@ export async function generateTraceInsight(
       return fallback("invalid_response");
     }
 
-    const refinement = parseLlmRefinement(rawContent, base);
+    const refinement = parseLlmRefinement(rawContent, base, extractTrustedUrls(detail));
     if (!refinement.ok) return fallback(refinement.reason);
 
     return {

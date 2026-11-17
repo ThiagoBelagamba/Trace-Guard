@@ -4,6 +4,7 @@ import { synthesizeTraceInsight } from "./insight.js";
 import {
   LLM_SYSTEM_PROMPT,
   buildLlmUserPayload,
+  extractTrustedUrls,
   parseLlmRefinement,
   sanitizeForPrompt,
 } from "./llm-guard.js";
@@ -347,5 +348,67 @@ describe("parseLlmRefinement", () => {
 
   it("still accepts a benign wording when the base verdict is normal", () => {
     expect(parseLlmRefinement(ok("Tráfego legítimo", "n", ["r"]), baseNormal).ok).toBe(true);
+  });
+});
+
+describe("trusted URLs from SDK telemetry", () => {
+  function apmDetail(messages: string[], uaAndPath = false): TraceDetail {
+    return {
+      traceId: "77777777777777777777777777777777",
+      spanCount: messages.length,
+      durationMs: 10,
+      events: messages.map((message, i) => ({
+        id: `e${i}`,
+        traceId: "77777777777777777777777777777777",
+        spanId: "aaaa1111aaaa1111",
+        service: "client",
+        level: message.endsWith(" failed") ? ("error" as const) : ("info" as const),
+        message,
+        metadata: {},
+        durationMs: 5,
+        createdAt: "2026-11-17T10:00:00.000Z",
+      })),
+      raspEvents: uaAndPath
+        ? [
+            {
+              traceId: "77777777777777777777777777777777",
+              spanId: "bbbb2222bbbb2222",
+              service: "demo-api",
+              threatType: "bot_user_agent",
+              action: "blocked",
+              clientIp: "203.0.113.9",
+              userAgent: "bot http://evil.example/ua",
+              path: "/api/http://evil.example/path",
+              method: "GET",
+              score: 70,
+              metadata: {},
+              timestamp: "2026-11-17T10:00:00.001Z",
+            },
+          ]
+        : [],
+      alerts: [],
+    };
+  }
+
+  it("extracts only URLs from SDK outbound-call messages", () => {
+    const detail = apmDetail(
+      ["HTTP GET http://127.0.0.1/unreachable failed", "HTTP POST https://api.example.com/v1/x?a=1", "erro livre com http://evil.example"],
+      true,
+    );
+    expect(extractTrustedUrls(detail)).toEqual([
+      "http://127.0.0.1/unreachable",
+      "https://api.example.com/v1/x?a=1",
+    ]);
+  });
+
+  it("accepts a refinement that cites a trusted URL and still rejects any other link", () => {
+    const trusted = ["http://127.0.0.1/unreachable"];
+    const cites = JSON.stringify({ headline: "Falha", narrative: "A chamada a http://127.0.0.1/unreachable falhou.", recommendations: ["r"] });
+    expect(parseLlmRefinement(cites, base, trusted).ok).toBe(true);
+    expect(parseLlmRefinement(cites, base).ok).toBe(false);
+    const extra = JSON.stringify({ headline: "Falha", narrative: "Veja http://127.0.0.1/unreachable e http://evil.example", recommendations: ["r"] });
+    expect(parseLlmRefinement(extra, base, trusted)).toEqual({ ok: false, reason: "rejected_output" });
+    const md = JSON.stringify({ headline: "Falha", narrative: "[aqui](http://127.0.0.1/unreachable)", recommendations: ["r"] });
+    expect(parseLlmRefinement(md, base, trusted)).toEqual({ ok: false, reason: "rejected_output" });
   });
 });
